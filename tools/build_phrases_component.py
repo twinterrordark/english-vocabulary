@@ -13,6 +13,7 @@ Before rendering, each topic is cleaned:
   * blanks are filled (blank_replacements.py) and sentence starters such as
     "I like…" get a full example (phrase_examples.py).
 """
+import csv
 import html
 import json
 import re
@@ -248,6 +249,36 @@ def phrase_item(block, number, written=()) -> dict:
     return item
 
 
+def phrasal_topics() -> list[dict]:
+    categories = {
+        "daily": ("Günlük hayat", "Everyday life", "🏠"),
+        "work": ("İş ve toplantılar", "Work and meetings", "💼"),
+        "travel": ("Seyahat ve ulaşım", "Travel and transport", "🧳"),
+        "social": ("Sohbet ve ilişkiler", "Social life", "💬"),
+        "tech": ("Teknoloji", "Technology", "💻"),
+        "money": ("Para ve alışveriş", "Money and shopping", "💳"),
+        "yds": ("YDS ve ileri kullanım", "YDS and advanced usage", "📚"),
+    }
+    groups = {category: [] for category in categories}
+    senses = set()
+    source = HERE / "phrasal_verbs.tsv"
+    with source.open(encoding="utf-8", newline="") as stream:
+        for line, row in enumerate(csv.reader(stream, delimiter="\t", quoting=csv.QUOTE_NONE), 1):
+            if len(row) != 6 or not all(row) or any(value != value.strip() for value in row):
+                raise ValueError(f"{source.name}:{line}: expected six non-empty fields")
+            category, sense, en, tr, example, translation = row
+            if category not in categories or not re.fullmatch(r"[a-z]+(?: [a-z]+){1,4}", en) or not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", sense):
+                raise ValueError(f"{source.name}:{line}: invalid category, English form or sense key")
+            item_id = "pv-" + en.replace(" ", "-") + ":" + sense
+            if item_id in senses:
+                raise ValueError(f"{source.name}:{line}: repeated sense {item_id}")
+            senses.add(item_id)
+            groups[category].append({"id": item_id, "en": en, "tr": tr, "ex": [example, translation]})
+    return [{"id": key, "tr": tr, "en": en, "cat": "phrasal", "emoji": emoji, "tip": "", "dialog": [],
+             "intro": [], "groups": [{"h": None, "items": sorted(groups[key], key=lambda item: item["en"])}], "links": []}
+            for key, (tr, en, emoji) in categories.items() if groups[key]]
+
+
 def build_phrase_data() -> dict:
     """Everything the Phrases tab shows: topics with their groups of phrases, and links."""
     extras = json.loads((HERE / "phrases_extra.json").read_text(encoding="utf-8"))
@@ -296,7 +327,7 @@ def build_phrase_data() -> dict:
                 items.append(item)
             groups.append({"h": group["h"], "items": items})
         topics.append({**topic, "intro": [], "groups": groups, "links": []})
-    return {"topics": topics}
+    return {"topics": topics + phrasal_topics()}
 
 
 def build_phrases():

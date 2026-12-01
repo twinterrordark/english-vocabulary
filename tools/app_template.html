@@ -1701,7 +1701,7 @@ body.novel-focus .novel-pop:not(.is-inline) .novel-pop-actions { background: var
 .phr-links small { color: var(--muted); }
 .phr-study-bar { height: 8px; margin-bottom: var(--space-3); }
 .phr-card { display: grid; gap: var(--space-3); justify-items: center; min-height: 240px; align-content: center; padding: var(--space-4); margin-bottom: var(--space-3); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
-.phr-card[role="button"] { cursor: pointer; }
+button.phr-card { width: 100%; border: 0; color: inherit; cursor: pointer; }
 .phr-card-tr { margin: 0; font: 700 1.25rem/1.35 var(--font-display); }
 .phr-card-en { margin: 0; font: 800 1.35rem/1.3 var(--font-display); color: var(--accent-text); }
 .phr-card-back { display: grid; gap: var(--space-2); justify-items: center; }
@@ -1810,6 +1810,7 @@ select#today-goal, .tutor-scenario select { min-height: var(--tap); }
     <span class="nav-group" data-i18n="nav.groupLearn">Learn</span>
     <a href="#words" data-route="words"><svg class="icon" aria-hidden="true"><use href="#i-words"/></svg><span data-i18n="nav.words">Words</span></a>
     <a href="#phrases" data-route="phrases"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.phrases">Phrases</span></a>
+    <a href="#phrases/phrasal-verbs" data-route="phrases" data-subroute="phrasal-verbs"><svg class="icon" aria-hidden="true"><use href="#i-cards"/></svg><span data-i18n="phrasal.title">Phrasal verbs</span></a>
     <a href="#grammar" data-route="grammar"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="nav.grammar">Grammar</span></a>
     <a href="#grammar/write" data-route="grammar" data-subroute="write"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="nav.write">Write a story</span></a>
     <span class="nav-group" data-i18n="nav.groupPractice">Practice</span>
@@ -1855,6 +1856,7 @@ select#today-goal, .tutor-scenario select { min-height: var(--tap); }
       <a href="#review" data-route="review"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg><span data-i18n="nav.review">Review</span><b class="nav-badge" data-badge hidden></b></a>
       <a href="#words" data-route="words"><svg class="icon" aria-hidden="true"><use href="#i-words"/></svg><span data-i18n="nav.words">Words</span></a>
       <a href="#phrases" data-route="phrases"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav.phrases">Phrases</span></a>
+      <a href="#phrases/phrasal-verbs" data-route="phrases" data-subroute="phrasal-verbs"><svg class="icon" aria-hidden="true"><use href="#i-cards"/></svg><span data-i18n="phrasal.title">Phrasal verbs</span></a>
       <a href="#quiz" data-route="quiz"><svg class="icon" aria-hidden="true"><use href="#i-quiz"/></svg><span data-i18n="nav.quiz">Quiz</span></a>
       <a href="#reading" data-route="reading"><svg class="icon" aria-hidden="true"><use href="#i-reading"/></svg><span data-i18n="nav.reading">Reading</span></a>
       <a href="#settings" data-route="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span data-i18n="nav.settings">Settings</span></a>
@@ -1998,6 +2000,10 @@ select#today-goal, .tutor-scenario select { min-height: var(--tap); }
     <div class="view-head">
       <h1 id="phrases-title" tabindex="-1" data-i18n="phrases.title">Phrases</h1>
       <p class="lead" data-i18n="phrases.lead">Choose a topic: learn what to say, read a short dialogue and practise with cards.</p>
+    </div>
+    <div class="view-head" id="phrasal-heading" hidden>
+      <h1 id="phrasal-title" tabindex="-1" data-i18n="phrasal.title">Phrasal verbs</h1>
+      <p class="lead" data-i18n="phrasal.lead">Explore phrasal verbs by topic, with Turkish meanings and bilingual examples.</p>
     </div>
     <div class="js-only" id="phrases-app"></div>
   </section>
@@ -2763,6 +2769,14 @@ const STRINGS = {
     'novel.fetchError': 'The book could not be downloaded. Check the connection or choose the PDF yourself.',
     'novel.fileHint': 'The books in novels/ open automatically when the page is opened from its web address. Opened as a file, choose the PDF yourself.',
     'phrases.title': 'Phrases',
+    'phrasal.title': 'Phrasal verbs',
+    'phrasal.lead': 'Explore phrasal verbs by topic, with Turkish meanings and bilingual examples.',
+    'phrasal.search': 'Search phrasal verbs in English or Turkish',
+    'phrasal.searchPh': 'e.g. pick up, ertelemek',
+    'phrasal.total': '{v} verbs · {n} uses · {d} learned',
+    'phrasal.found': '{n} uses found',
+    'phrasal.none': 'No phrasal verbs match your search.',
+    'phrasal.grammar': 'Phrasal verb grammar',
     'phrases.lead': 'Choose a topic: learn what to say, read a short dialogue and practise with cards.',
     'phrases.search': 'Search English or Turkish',
     'phrases.searchPh': 'Search a phrase, in English or Turkish…',
@@ -2986,6 +3000,14 @@ const STRINGS = {
     'novel.fetchError': 'Kitap indirilemedi. Bağlantını kontrol et ya da PDF’i kendin seç.',
     'novel.fileHint': 'novels/ klasöründeki kitaplar sayfa internet adresinden açılınca kendiliğinden yüklenir. Sayfayı dosya olarak açtıysan PDF’i kendin seç.',
     'phrases.title': 'İfadeler',
+    'phrasal.title': 'Phrasal Verbs',
+    'phrasal.lead': 'Phrasal verb’leri konulara göre keşfet. Türkçe anlamları ve iki dilli örneklerle çalış.',
+    'phrasal.search': 'İngilizce veya Türkçe phrasal verb ara',
+    'phrasal.searchPh': 'Örn. pick up, ertelemek',
+    'phrasal.total': '{v} fiil · {n} kullanım · {d} öğrenildi',
+    'phrasal.found': '{n} kullanım bulundu',
+    'phrasal.none': 'Aramana uygun phrasal verb bulunamadı.',
+    'phrasal.grammar': 'Phrasal verb konu anlatımı',
     'phrases.lead': 'Bir konu seç: ne diyeceğini öğren, kısa bir diyalog oku, kartlarla çalış.',
     'phrases.search': 'İfade veya Türkçe ara',
     'phrases.searchPh': 'İngilizce ya da Türkçe ifade ara…',
@@ -3663,14 +3685,14 @@ const Router = {
       const row = tab.parentNode;
       row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.offsetWidth) / 2;
     }
-    document.title = t('nav.' + name) + ' · WordFlow';
+    document.title = t(name === 'phrases' && location.hash.split('/')[1] === 'phrasal-verbs' ? 'phrasal.title' : 'nav.' + name) + ' · WordFlow';
     if (changed) { Speech.stop(); Tutor.pause(); Games.stop(); Pron.close(); Speak.away(); }
     Novel.focusMode();
     Tutor.focusMode();
     const module = MODULES[name];
     if (module && module.onShow) module.onShow();
     Nav.update(name);
-    if (moveFocus && changed) {
+    if (moveFocus && (changed || name === 'phrases')) {
       window.scrollTo(0, 0);
       const heading = $$('.view[data-view="' + name + '"] h1').find(node => node.getClientRects().length);
       if (heading) heading.focus({ preventScroll: true });
@@ -3771,6 +3793,7 @@ const Words = {
 /* ---------- 7l. Phrases (Everyday Conversation) ---------- */
 const Phrases = {
   KEY: 'english-study-phrases.v1',
+  PHRASAL_HUB: '#phrases/phrasal-verbs',
   CATS: ['street', 'people', 'time', 'life', 'out', 'work', 'mind'],
   topics: [],
   learned: {},
@@ -3779,13 +3802,14 @@ const Phrases = {
   study: null,
   init() {
     this.topics = (readJsonScript('phrase-data') || {}).topics || [];
+    this.phrasalIds = new Set(this.topics.filter(topic => topic.cat === 'phrasal').flatMap(topic => this.items(topic).map(item => item.id)));
     try { this.learned = JSON.parse(Store.read(this.KEY) || '{}') || {}; } catch (_) { this.learned = {}; }
     const app = $('#phrases-app');
     app.addEventListener('click', event => this.click(event));
     app.addEventListener('input', event => {
       if (event.target.id !== 'phrase-search') return;
       clearTimeout(this.timer);
-      this.timer = setTimeout(() => { this.query = normalize(event.target.value.trim()); this.renderResults(); }, 150);
+      this.timer = setTimeout(() => { this.query = normalize(event.target.value.trim()).replace(/\s+/g, ' '); this.renderResults(); }, 150);
     });
   },
   save() { Store.write(this.KEY, JSON.stringify(this.learned)); },
@@ -3793,11 +3817,21 @@ const Phrases = {
   fill(...nodes) { $('#phrases-app').replaceChildren(...nodes.filter(Boolean)); },
   items(topic) { return topic.groups.flatMap(group => group.items); },
   done(topic) { return this.items(topic).filter(item => this.learned[item.id]).length; },
-  /* "#phrases" lists the topics, "#phrases/topic-5" opens one, ".../study" studies it with cards. */
+  hubHref(topic) { return topic.cat === 'phrasal' ? this.PHRASAL_HUB : '#phrases'; },
+  topicHref(topic) { return this.hubHref(topic) + '/' + topic.id; },
+  /* Public phrase routes keep their IDs. The archive adds its own nested topics. */
   onShow() {
-    const [, id, mode] = location.hash.split('/');
-    const topic = this.topics.find(item => item.id === id);
-    $('.view[data-view="phrases"] .view-head').hidden = Boolean(topic);
+    clearTimeout(this.timer);
+    const [, section, child, submode] = location.hash.split('/');
+    this.phrasal = section === 'phrasal-verbs';
+    const id = this.phrasal ? child : section;
+    const mode = this.phrasal ? submode : child;
+    const topic = this.topics.find(item => item.id === id && (item.cat === 'phrasal') === this.phrasal);
+    const view = $('.view[data-view="phrases"]');
+    $('#phrases-title').parentElement.hidden = Boolean(topic || this.phrasal);
+    $('#phrasal-heading').hidden = Boolean(topic || !this.phrasal);
+    view.setAttribute('aria-labelledby', topic ? 'phr-topic-title' : this.phrasal ? 'phrasal-title' : 'phrases-title');
+    this.topic = topic;
     if (!topic) this.renderHub();
     else if (mode === 'study') this.startStudy(topic);
     else this.renderTopic(topic);
@@ -3807,28 +3841,37 @@ const Phrases = {
   listen(text, label) {
     return Speech.supported ? h('button', { type: 'button', class: 'audio-button', 'data-say': text, 'aria-label': label || t('tutor.listen') }, icon('sound')) : null;
   },
+  hubTopics() { return this.topics.filter(topic => (topic.cat === 'phrasal') === this.phrasal); },
+  hubSummary(topics) {
+    const all = topics.flatMap(topic => this.items(topic));
+    const known = all.filter(item => this.learned[item.id]).length;
+    return this.phrasal ? t('phrasal.total', { v: new Set(all.map(item => item.en)).size, n: all.length, d: known })
+      : t('phrases.total', { t: topics.length, n: all.length, d: known });
+  },
   /* ---- All the topics */
   renderHub() {
-    const all = this.topics.flatMap(topic => this.items(topic));
-    const known = all.filter(item => this.learned[item.id]).length;
+    const phrasal = this.phrasal;
+    const topics = this.hubTopics();
     this.fill(
       h('div', { class: 'phr-search' },
-        h('label', { class: 'visually-hidden', for: 'phrase-search', text: t('phrases.search') }),
-        h('input', { id: 'phrase-search', type: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', placeholder: t('phrases.searchPh'), value: '' })),
-      h('p', { class: 'phr-total', text: t('phrases.total', { t: this.topics.length, n: all.length, d: known }) }),
-      this.dayCard(),
+        h('label', { class: 'visually-hidden', for: 'phrase-search', text: t(phrasal ? 'phrasal.search' : 'phrases.search') }),
+        h('input', { id: 'phrase-search', type: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', placeholder: t(phrasal ? 'phrasal.searchPh' : 'phrases.searchPh'), value: '' })),
+      h('p', { id: 'phr-summary', class: 'phr-total', text: this.hubSummary(topics) }),
+      phrasal ? null : this.dayCard(topics),
+      h('p', { id: 'phr-result-count', class: 'phr-total', role: 'status', hidden: true }),
       h('div', { id: 'phr-results', hidden: true }),
-      h('div', { id: 'phr-hub' }, this.CATS.map(cat => {
-        const topics = this.topics.filter(topic => topic.cat === cat);
-        return h('section', { class: 'phr-cat' },
-          h('h2', { text: t('phrases.cat.' + cat) }),
-          h('div', { class: 'phr-tiles' }, topics.map(topic => this.tile(topic))));
-      })));
+      h('div', { id: 'phr-hub' }, phrasal
+        ? [h('div', { class: 'phr-tiles' }, topics.map(topic => this.tile(topic))),
+          h('p', { class: 'phr-total' }, h('a', { class: 'phr-from', href: '#grammar/pv', text: t('phrasal.grammar') }))]
+        : [h('p', { class: 'phr-total' }, h('a', { class: 'button', href: this.PHRASAL_HUB, text: t('phrasal.title') })),
+          ...this.CATS.map(cat => h('section', { class: 'phr-cat' },
+            h('h2', { text: t('phrases.cat.' + cat) }),
+            h('div', { class: 'phr-tiles' }, topics.filter(topic => topic.cat === cat).map(topic => this.tile(topic)))))]));
     this.query = '';
   },
   /* The same phrase all day: one with sample answers, so there is something to say back. */
-  dayCard() {
-    const pool = this.topics.flatMap(topic => this.items(topic).filter(item => item.ans).map(item => [topic, item]));
+  dayCard(topics) {
+    const pool = topics.flatMap(topic => this.items(topic).filter(item => item.ans).map(item => [topic, item]));
     if (!pool.length) return null;
     const [topic, item] = pool[Review.today() % pool.length];
     return h('section', { class: 'phr-day', id: 'phr-day' },
@@ -3841,7 +3884,7 @@ const Phrases = {
   tile(topic) {
     const total = this.items(topic).length;
     const share = total ? Math.round(this.done(topic) / total * 100) : 0;
-    return h('a', { class: 'phr-tile', href: '#phrases/' + topic.id },
+    return h('a', { class: 'phr-tile', href: this.topicHref(topic), 'data-phrase-topic': topic.id },
       h('span', { class: 'phr-emoji', 'aria-hidden': 'true', text: topic.emoji }),
       h('span', { class: 'phr-tile-text' },
         h('strong', { lang: 'tr', text: topic.tr }),
@@ -3849,21 +3892,25 @@ const Phrases = {
         h('span', { class: 'gram-meter' }, h('span', { style: 'width:' + share + '%' }))),
       h('span', { class: 'phr-tile-count', text: String(total) }));
   },
-  /* Search across every topic. */
+  /* Search the current archive, or the general phrases collection. */
   renderResults() {
-    const box = $('#phr-results'), hub = $('#phr-hub');
+    const box = $('#phr-results'), hub = $('#phr-hub'), status = $('#phr-result-count');
     if (!box) return;
     box.hidden = !this.query;
+    status.hidden = !this.query;
+    $('#phr-summary').hidden = Boolean(this.query);
     hub.hidden = Boolean(this.query);
-    $('#phr-day').hidden = Boolean(this.query);
-    if (!this.query) { box.replaceChildren(); return; }
+    const day = $('#phr-day');
+    if (day) day.hidden = Boolean(this.query);
+    if (!this.query) { status.textContent = ''; box.replaceChildren(); return; }
     const found = [];
-    for (const topic of this.topics) for (const item of this.items(topic)) {
+    for (const topic of this.hubTopics()) for (const item of this.items(topic)) {
       if (normalize([item.en, item.tr, item.ex ? item.ex.join(' ') : '', topic.tr, topic.en].join(' ')).includes(this.query)) found.push([topic, item]);
     }
-    box.replaceChildren(
-      h('p', { class: 'phr-total', text: t('phrases.found', { n: found.length }) }),
-      h('ul', { class: 'phr-list' }, found.slice(0, 60).map(([topic, item]) => this.row(item, topic))));
+    if (this.phrasal) found.sort(([, a], [, b]) => Number(normalize(b.en).includes(this.query)) - Number(normalize(a.en).includes(this.query)) || a.en.localeCompare(b.en, 'en'));
+    status.textContent = t(this.phrasal ? (found.length ? 'phrasal.found' : 'phrasal.none') : 'phrases.found', { n: found.length });
+    const results = this.phrasal ? found : found.slice(0, 60);
+    box.replaceChildren(h('ul', { class: 'phr-list' }, results.map(([topic, item]) => this.row(item, topic))));
   },
   /* ---- One topic */
   renderTopic(topic) {
@@ -3871,13 +3918,13 @@ const Phrases = {
     const left = items.length - this.done(topic);
     this.fill(
       h('div', { class: 'phr-head' },
-        h('a', { class: 'novel-icon', href: '#phrases', 'aria-label': t('game.back') }, icon('prev')),
+        h('a', { class: 'novel-icon', href: this.hubHref(topic), 'aria-label': t('game.back') }, icon('prev')),
         h('span', { class: 'phr-emoji big', 'aria-hidden': 'true', text: topic.emoji }),
-        h('div', {}, h('h1', { tabindex: '-1', lang: 'tr', text: topic.tr }), h('p', { lang: 'en', text: topic.en }))),
+        h('div', {}, h('h1', { id: 'phr-topic-title', tabindex: '-1', lang: 'tr', text: topic.tr }), h('p', { lang: 'en', text: topic.en }))),
       h('div', { class: 'phr-progress' },
         h('span', { class: 'gram-meter' }, h('span', { style: 'width:' + (items.length ? Math.round(this.done(topic) / items.length * 100) : 0) + '%' })),
         h('span', { class: 'phr-progress-text', text: t('phrases.progress', { d: this.done(topic), n: items.length }) })),
-      h('a', { class: 'button primary phr-study', href: '#phrases/' + topic.id + '/study' }, icon('cards'), h('span', { text: t(left ? 'phrases.study' : 'phrases.studyAgain') })),
+      h('a', { class: 'button primary phr-study', href: this.topicHref(topic) + '/study' }, icon('cards'), h('span', { text: t(left ? 'phrases.study' : 'phrases.studyAgain') })),
       topic.tip ? h('p', { class: 'phr-tip' }, h('b', { text: '💡 ' }), h('span', { lang: 'tr', text: topic.tip })) : null,
       topic.dialog.length ? h('section', { class: 'phr-dialog' },
         h('div', { class: 'phr-section-head' }, h('h2', { text: t('phrases.dialog') }),
@@ -3919,7 +3966,7 @@ const Phrases = {
         h('p', { class: 'phr-tr', lang: 'tr', text: item.tr }),
         item.ex ? h('p', { class: 'phr-ex', lang: 'en', text: item.ex[0] }) : null,
         item.ex ? h('p', { class: 'phr-ex-tr', lang: 'tr', text: item.ex[1] }) : null,
-        topic ? h('a', { class: 'phr-from', href: '#phrases/' + topic.id, text: topic.emoji + ' ' + topic.tr }) : null,
+        topic ? h('a', { class: 'phr-from', href: this.topicHref(topic), text: topic.emoji + ' ' + topic.tr }) : null,
         item.ans ? h('details', { class: 'phr-answers' }, h('summary', { text: t('phrases.answers', { n: item.ans.length }) }),
           this.answers(item)) : null),
       h('div', { class: 'phr-row-tools' },
@@ -3942,24 +3989,25 @@ const Phrases = {
     if (!item) {
       this.fill(h('div', { class: 'gram-card gram-done' },
         h('p', { class: 'review-big', text: study.topic.emoji }),
-        h('p', { class: 'gram-score', text: t('phrases.studyDone', { n: study.done }) }),
-        h('div', { class: 'gram-actions' }, h('a', { class: 'button primary', href: '#phrases/' + study.topic.id, text: t('phrases.backTopic') }), h('a', { class: 'button', href: '#phrases', text: t('phrases.allTopics') }))));
+        h('p', { id: 'phr-topic-title', class: 'gram-score', text: t('phrases.studyDone', { n: study.done }) }),
+        h('div', { class: 'gram-actions' }, h('a', { class: 'button primary', href: this.topicHref(study.topic), text: t('phrases.backTopic') }), h('a', { class: 'button', href: this.hubHref(study.topic), text: t('phrases.allTopics') }))));
       return;
     }
     const say = this.spoken(item);
     this.fill(
       h('div', { class: 'phr-head' },
-        h('a', { class: 'novel-icon', href: '#phrases/' + study.topic.id, 'aria-label': t('game.back') }, icon('prev')),
-        h('div', {}, h('strong', { lang: 'tr', text: study.topic.tr }), h('p', { text: t('review.cardOf', { d: study.done, n: study.total }) }))),
+        h('a', { class: 'novel-icon', href: this.topicHref(study.topic), 'aria-label': t('game.back') }, icon('prev')),
+        h('div', {}, h('strong', { id: 'phr-topic-title', lang: 'tr', text: study.topic.tr }), h('p', { text: t('review.cardOf', { d: study.done, n: study.total }) }))),
       h('span', { class: 'gram-meter phr-study-bar' }, h('span', { style: 'width:' + Math.round(study.done / study.total * 100) + '%' })),
-      h('div', { class: 'phr-card', role: study.shown ? null : 'button', tabindex: study.shown ? null : '0', 'data-flip': '1' },
-        h('p', { class: 'phr-card-tr', lang: 'tr', text: item.tr || item.en }),
+      h(study.shown ? 'div' : 'button', { class: 'phr-card', type: study.shown ? null : 'button', tabindex: study.shown ? '-1' : null, 'data-flip': !study.shown },
+        h('span', { class: 'phr-card-tr', lang: 'tr', text: item.tr || item.en }),
         study.shown ? h('div', { class: 'phr-card-back' },
           h('p', { class: 'phr-card-en', lang: 'en', text: item.en }),
           item.ex ? h('p', { class: 'phr-ex', lang: 'en', text: item.ex[0] }) : null,
+          item.ex ? h('p', { class: 'phr-ex-tr', lang: 'tr', text: item.ex[1] }) : null,
           h('div', { class: 'phr-row-tools' }, this.listen(say), Pron.button(say, 'audio-button')),
           item.ans ? h('div', { class: 'phr-card-answers' }, h('h3', { text: t('phrases.answersTitle') }), this.answers(item)) : null)
-          : h('p', { class: 'flash-hint' }, icon('repeat'), t('phrases.tapHint'))),
+          : h('span', { class: 'flash-hint' }, icon('repeat'), t('phrases.tapHint'))),
       study.shown ? h('div', { class: 'review-rate is-two' },
         h('button', { type: 'button', class: 'rate-tile is-again', 'data-study': 'again' }, h('strong', { text: t('review.again') })),
         h('button', { type: 'button', class: 'rate-tile is-good', 'data-study': 'good' }, h('strong', { text: t('review.learned') }), h('span', { class: 'rate-points', text: '+5 XP' }))) : null);
@@ -3988,11 +4036,17 @@ const Phrases = {
       this.save();
       check.setAttribute('aria-pressed', String(Boolean(this.learned[id])));
       check.closest('.phr-row').classList.toggle('is-learned', Boolean(this.learned[id]));
-      const topic = this.topics.find(item => item.id === location.hash.split('/')[1]);
+      const topic = this.topic;
       if (topic) {
         const items = this.items(topic);
         $('.phr-progress .gram-meter span').style.width = Math.round(this.done(topic) / items.length * 100) + '%';
         $('.phr-progress-text').textContent = t('phrases.progress', { d: this.done(topic), n: items.length });
+      } else {
+        const topics = this.hubTopics();
+        $('#phr-summary').textContent = this.hubSummary(topics);
+        const match = topics.find(entry => this.items(entry).some(item => item.id === id));
+        const tile = match && $$('.phr-tile', $('#phr-hub')).find(node => node.dataset.phraseTopic === match.id);
+        if (tile) tile.replaceWith(this.tile(match));
       }
       return;
     }
@@ -4006,9 +4060,14 @@ const Phrases = {
       }
       this.study.shown = false;
       this.renderStudy();
+      $('#phrases-app [data-flip]')?.focus({ preventScroll: true });
       return;
     }
-    if (this.study && !this.study.shown && event.target.closest('[data-flip]')) { this.study.shown = true; this.renderStudy(); }
+    if (this.study && !this.study.shown && event.target.closest('[data-flip]')) {
+      this.study.shown = true;
+      this.renderStudy();
+      $('#phrases-app .phr-card').focus({ preventScroll: true });
+    }
   }
 };
 
@@ -5930,7 +5989,7 @@ const Settings = {
     if (Array.isArray(parsed.novelQuick)) NovelQuickReview.restore(parsed.novelQuick);
     if (xp) { XP.state = xp; XP.save(); XP.pills(); }
     if (parsed.phrases && typeof parsed.phrases === 'object' && !Array.isArray(parsed.phrases)) {
-      Phrases.learned = Object.fromEntries(Object.keys(parsed.phrases).filter(id => /^p\d{1,5}$/.test(id)).map(id => [id, 1]));
+      Phrases.learned = Object.fromEntries(Object.keys(parsed.phrases).filter(id => /^p\d{1,5}$/.test(id) || Phrases.phrasalIds.has(id)).map(id => [id, 1]));
       Phrases.save();
     }
     if (grammar) { Object.assign(Grammar, { best: grammar.best, learned: grammar.learned, lastTopic: grammar.last, mode: null }); Grammar.save(); }
@@ -8532,7 +8591,8 @@ const Nav = {
   isCurrent(link, name) {
     if (link.dataset.route !== name) return false;
     const subroute = location.hash.split('/')[1] || '';
-    return link.dataset.subroute ? subroute === link.dataset.subroute : !(name === 'grammar' && subroute === 'write');
+    return link.dataset.subroute ? subroute === link.dataset.subroute
+      : !(name === 'grammar' && subroute === 'write') && !(name === 'phrases' && subroute === 'phrasal-verbs');
   },
   labelSidebar() {
     for (const link of $$('.tabs a')) {
