@@ -249,7 +249,7 @@ def phrase_item(block, number, written=()) -> dict:
     return item
 
 
-def phrasal_topics() -> list[dict]:
+def phrasal_archive() -> tuple[list[dict], list[dict]]:
     categories = {
         "daily": ("Günlük hayat", "Everyday life", "🏠"),
         "work": ("İş ve toplantılar", "Work and meetings", "💼"),
@@ -259,7 +259,7 @@ def phrasal_topics() -> list[dict]:
         "money": ("Para ve alışveriş", "Money and shopping", "💳"),
         "yds": ("YDS ve ileri kullanım", "YDS and advanced usage", "📚"),
     }
-    groups = {category: [] for category in categories}
+    groups = {key: {} for key in categories}
     senses = set()
     source = HERE / "phrasal_verbs.tsv"
     with source.open(encoding="utf-8", newline="") as stream:
@@ -273,10 +273,37 @@ def phrasal_topics() -> list[dict]:
             if item_id in senses:
                 raise ValueError(f"{source.name}:{line}: repeated sense {item_id}")
             senses.add(item_id)
-            groups[category].append({"id": item_id, "en": en, "tr": tr, "ex": [example, translation]})
-    return [{"id": key, "tr": tr, "en": en, "cat": "phrasal", "emoji": emoji, "tip": "", "dialog": [],
-             "intro": [], "groups": [{"h": None, "items": sorted(groups[key], key=lambda item: item["en"])}], "links": []}
-            for key, (tr, en, emoji) in categories.items() if groups[key]]
+            groups[category].setdefault(en, []).append({"id": item_id, "en": en, "tr": tr, "ex": [example, translation]})
+
+    lessons = json.loads((HERE / "phrasal_lessons.json").read_text(encoding="utf-8"))
+    if lessons.keys() != categories.keys():
+        raise ValueError("phrasal_lessons.json: lesson categories must match the archive categories")
+
+    topics = []
+    for category, verbs in groups.items():
+        covered, topic_ids = set(), set()
+        for lesson in lessons[category]:
+            slug = lesson["id"]
+            heads = lesson["verbs"]
+            assigned = set(heads)
+            if not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", slug) or slug in topic_ids:
+                raise ValueError(f"{category}: invalid or repeated phrasal lesson id {slug!r}")
+            if not heads or len(assigned) != len(heads) or covered & assigned or assigned - verbs.keys():
+                raise ValueError(f"{category}/{slug}: empty, duplicated or unknown verb assignment")
+            dialog = lesson["dialog"]
+            if not lesson["tip"].strip() or len(dialog) < 4 or any(len(pair) != 2 or not all(line.strip() for line in pair) for pair in dialog):
+                raise ValueError(f"{category}/{slug}: expected a usage tip and a bilingual dialogue")
+            covered.update(assigned)
+            topic_ids.add(slug)
+            topics.append({"id": f"{category}-{slug}", "category": category, "cat": "phrasal",
+                           **{key: lesson[key] for key in ("tr", "en", "emoji", "tip", "dialog")},
+                           "intro": [], "links": [],
+                           "groups": [{"h": None, "items": [item for head in heads for item in verbs[head]]}]})
+        if missing := verbs.keys() - covered:
+            raise ValueError(f"{category}: phrasal verbs without a lesson: {', '.join(sorted(missing))}")
+
+    sections = [{"id": key, "tr": tr, "en": en, "emoji": emoji} for key, (tr, en, emoji) in categories.items()]
+    return topics, sections
 
 
 def build_phrase_data() -> dict:
@@ -327,7 +354,8 @@ def build_phrase_data() -> dict:
                 items.append(item)
             groups.append({"h": group["h"], "items": items})
         topics.append({**topic, "intro": [], "groups": groups, "links": []})
-    return {"topics": topics + phrasal_topics()}
+    phrasal, sections = phrasal_archive()
+    return {"topics": topics + phrasal, "phrasalCategories": sections}
 
 
 def build_phrases():

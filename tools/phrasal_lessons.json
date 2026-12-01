@@ -1,0 +1,1278 @@
+{
+  "daily": [
+    {
+      "id": "morning-and-evening",
+      "tr": "Sabah ve akşam rutini",
+      "en": "Morning and evening",
+      "emoji": "⏰",
+      "tip": "Wake up uyanmak, get up ise yataktan kalkmaktır. “I woke up at six, but I didn’t get up until seven.” ikisinin farkını gösterir.",
+      "dialog": [
+        [
+          "Did your alarm go off? We need to leave in ten minutes.",
+          "Alarmın çaldı mı? On dakika içinde çıkmamız gerekiyor."
+        ],
+        [
+          "It did, but I couldn’t get up. I stayed up too late last night.",
+          "Çaldı ama kalkamadım. Dün gece çok geç yattım."
+        ],
+        [
+          "Put on your coat and zip it up. It’s freezing outside.",
+          "Montunu giy ve fermuarını kapat. Dışarısı buz gibi."
+        ],
+        [
+          "Hang on, I’ll turn off the hall light first.",
+          "Bir saniye, önce koridorun ışığını kapatayım."
+        ]
+      ],
+      "verbs": [
+        "bend down",
+        "button up",
+        "come on",
+        "doze off",
+        "dress down",
+        "dress up",
+        "drop off",
+        "get up",
+        "go off",
+        "hang on",
+        "hold on",
+        "hurry up",
+        "nod off",
+        "put on",
+        "roll up",
+        "sit down",
+        "sleep in",
+        "sleep through",
+        "stand up",
+        "stay up",
+        "take off",
+        "try on",
+        "turn down",
+        "turn in",
+        "turn off",
+        "turn on",
+        "turn up",
+        "wake up",
+        "zip up"
+      ]
+    },
+    {
+      "id": "cooking-and-meals",
+      "tr": "Mutfak ve yemek",
+      "en": "Cooking and meals",
+      "emoji": "🍲",
+      "tip": "Run out of ile neyin bittiğini, use up ile bir şeyi sonuna kadar kullandığını söylersin. “We ran out of milk because I used it up this morning.”",
+      "dialog": [
+        [
+          "Should we eat out tonight, or shall we make soup?",
+          "Bu akşam dışarıda mı yiyelim, yoksa çorba mı yapalım?"
+        ],
+        [
+          "Let’s make soup. We need to use up those tomatoes.",
+          "Çorba yapalım. Şu domatesleri bitirmemiz lazım."
+        ],
+        [
+          "I’ll chop them up. Have we run out of salt?",
+          "Ben onları doğrayayım. Tuzumuz bitmiş mi?"
+        ],
+        [
+          "There’s some in the cupboard. I’ll wash up while you heat up the soup.",
+          "Dolapta biraz var. Sen çorbayı ısıtırken ben bulaşıkları yıkayayım."
+        ]
+      ],
+      "verbs": [
+        "chop up",
+        "cut out",
+        "cut up",
+        "dry out",
+        "eat out",
+        "go for",
+        "heat up",
+        "put off",
+        "rinse off",
+        "roll out",
+        "run out of",
+        "take away",
+        "use up",
+        "wash up"
+      ]
+    },
+    {
+      "id": "housework-and-repairs",
+      "tr": "Evde düzen ve tamir",
+      "en": "Housework and repairs",
+      "emoji": "🧹",
+      "tip": "Tidy up bir yeri düzenlemeyi, clear out ise içindekileri çıkarıp boşaltmayı anlatır. “Tidy up the hall” ve “clear out the cupboard” farklı işlerdir.",
+      "dialog": [
+        [
+          "Can you help me clear out the hall cupboard? We’ve got guests coming.",
+          "Koridor dolabını boşaltmama yardım eder misin? Misafirlerimiz gelecek."
+        ],
+        [
+          "Sure. I just came across this old fan. Shall I throw it away?",
+          "Tabii. Az önce bu eski vantilatörü buldum. Çöpe atayım mı?"
+        ],
+        [
+          "Leave it out for now. I might be able to fix it up.",
+          "Şimdilik dışarıda bırak. Belki tamir edebilirim."
+        ],
+        [
+          "All right. I’ll put the spare keys back and take out the rubbish.",
+          "Peki. Yedek anahtarları yerine koyup çöpü çıkarayım."
+        ]
+      ],
+      "verbs": [
+        "clean out",
+        "clean up",
+        "clear out",
+        "come across",
+        "fall apart",
+        "fix up",
+        "give back",
+        "look for",
+        "pick up",
+        "put away",
+        "put back",
+        "rub off",
+        "run out",
+        "scrape off",
+        "send back",
+        "take apart",
+        "take out",
+        "throw away",
+        "tidy up",
+        "turn into",
+        "wear out",
+        "wipe down"
+      ]
+    },
+    {
+      "id": "health-and-fitness",
+      "tr": "Sağlık ve spor",
+      "en": "Health and fitness",
+      "emoji": "🏃",
+      "tip": "Come down with bir hastalığa yakalanmak, get over hastalığı atlatmaktır. Spor yaparken warm up ile ısınır, cool down ile tempoyu düşürüp dinlenirsin.",
+      "dialog": [
+        [
+          "Have you got over that cold yet? We’re going to work out later.",
+          "Soğuk algınlığını atlattın mı? Birazdan spor yapmaya gideceğiz."
+        ],
+        [
+          "Almost. I’m going to lie down for a bit first.",
+          "Neredeyse. Önce biraz uzanacağım."
+        ],
+        [
+          "Take it easy. If you come with us, we’ll warm up slowly.",
+          "Kendini zorlama. Bizimle gelirsen yavaş yavaş ısınırız."
+        ],
+        [
+          "Thanks. I might take up swimming again once I’m feeling better.",
+          "Sağ ol. Kendimi daha iyi hissedince yeniden yüzmeye başlayabilirim."
+        ]
+      ],
+      "verbs": [
+        "break down",
+        "calm down",
+        "cheer up",
+        "come down with",
+        "come round",
+        "cool down",
+        "cut down on",
+        "fight off",
+        "get over",
+        "give up",
+        "go through",
+        "lie down",
+        "pass out",
+        "put down to",
+        "take up",
+        "throw up",
+        "warm up",
+        "work out"
+      ]
+    },
+    {
+      "id": "plans-and-decisions",
+      "tr": "Planlar ve kararlar",
+      "en": "Plans and decisions",
+      "emoji": "🗓️",
+      "tip": "Find out yeni bir bilgi edinmek, figure out ise düşünüp bir çözüm bulmaktır. Saatin kaç olduğunu find out, bir yere nasıl ulaşacağını figure out ile anlatabilirsin.",
+      "dialog": [
+        [
+          "Did you find out when the new episode comes out?",
+          "Yeni bölümün ne zaman yayımlanacağını öğrendin mi?"
+        ],
+        [
+          "It’s out on Friday. We could stay in and watch it.",
+          "Cuma günü çıkıyor. Evde kalıp izleyebiliriz."
+        ],
+        [
+          "Good idea. I should set aside some time to sort out that bill first.",
+          "İyi fikir. Önce şu fatura işini halletmeye biraz zaman ayırmam gerek."
+        ],
+        [
+          "I can help you figure it out. Then we’ll have the evening free.",
+          "Çözmene yardım edebilirim. Sonra akşamımız boş kalır."
+        ]
+      ],
+      "verbs": [
+        "add up",
+        "carry away",
+        "carry on",
+        "check out",
+        "come about",
+        "come out",
+        "end up",
+        "figure out",
+        "find out",
+        "get around to",
+        "get by",
+        "get in",
+        "get over with",
+        "go on",
+        "go without",
+        "keep on",
+        "look ahead",
+        "look through",
+        "look up",
+        "mix up",
+        "pick out",
+        "set aside",
+        "settle in",
+        "slip away",
+        "sort out",
+        "start over",
+        "stay in",
+        "think over",
+        "try out",
+        "turn out",
+        "write down"
+      ]
+    },
+    {
+      "id": "everyday-safety",
+      "tr": "Evde ve dışarıda güvenlik",
+      "en": "Everyday safety",
+      "emoji": "⚠️",
+      "tip": "Keep out içeri girmemek veya birini içeri sokmamak, keep off ise bir yüzeye basmamak için kullanılır. “Keep out of the shed” ve “keep off the grass” gibi.",
+      "dialog": [
+        [
+          "The steps are slippery. Slow down and keep away from the edge.",
+          "Basamaklar kaygan. Yavaşla ve kenardan uzak dur."
+        ],
+        [
+          "I nearly fell down. Shall we wait for the rain to let up?",
+          "Az kalsın düşüyordum. Yağmurun hafiflemesini bekleyelim mi?"
+        ],
+        [
+          "Yes. Come in, but don’t let the dog out.",
+          "Evet. İçeri gir ama köpeği dışarı salma."
+        ],
+        [
+          "I’ll shut the door to keep the rain out.",
+          "Yağmur içeri girmesin diye kapıyı kapatayım."
+        ]
+      ],
+      "verbs": [
+        "back away",
+        "break in",
+        "come in",
+        "fall down",
+        "get out",
+        "go away",
+        "keep away",
+        "keep off",
+        "keep out",
+        "let go of",
+        "let off",
+        "let out",
+        "let up",
+        "listen out for",
+        "put out",
+        "run away",
+        "set off",
+        "slow down",
+        "speed up",
+        "stand back",
+        "step aside"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "id": "meetings",
+      "tr": "Toplantı ve sunum",
+      "en": "Meetings and talks",
+      "emoji": "🗣️",
+      "tip": "Toplantıda kick off ile başlangıcı, move on to ile sonraki gündem maddesini, sum up ile kapanış özetini ifade edebilirsin.",
+      "dialog": [
+        [
+          "Let's kick off by going over last week's numbers.",
+          "Geçen haftanın rakamlarını gözden geçirerek başlayalım."
+        ],
+        [
+          "Can I point out one thing before we move on?",
+          "Bir sonraki konuya geçmeden önce bir noktaya dikkat çekebilir miyim?"
+        ],
+        [
+          "Of course. Speak up if you see anything we've missed.",
+          "Tabii. Gözden kaçırdığımız bir şey varsa lütfen söyle."
+        ],
+        [
+          "The chart doesn't get our main point across. I'll put together a simpler version.",
+          "Grafik asıl anlatmak istediğimizi aktarmıyor. Daha sade bir sürüm hazırlayacağım."
+        ],
+        [
+          "Good idea. Let's run through it together before the client joins.",
+          "İyi fikir. Müşteri katılmadan önce birlikte hızlıca provasını yapalım."
+        ],
+        [
+          "I'll sum up the changes in the meeting notes.",
+          "Değişiklikleri toplantı notlarında özetleyeceğim."
+        ]
+      ],
+      "verbs": [
+        "get across",
+        "go over",
+        "hand out",
+        "jot down",
+        "kick off",
+        "move on",
+        "pass out",
+        "point out",
+        "put forward",
+        "put together",
+        "run by",
+        "run through",
+        "set up",
+        "sit in on",
+        "speak up",
+        "sum up",
+        "talk through",
+        "weigh in"
+      ]
+    },
+    {
+      "id": "projects",
+      "tr": "Proje ve takvim",
+      "en": "Projects and schedules",
+      "emoji": "🗓️",
+      "tip": "Bir işi ileri bir tarihe ertelemek için put off, daha erken bir tarihe almak için bring forward kullanılır. Takvime yetişemiyorsan fall behind schedule diyebilirsin.",
+      "dialog": [
+        [
+          "We've fallen behind on testing. Should we put off the launch?",
+          "Testlerde geride kaldık. Lansmanı erteleyelim mi?"
+        ],
+        [
+          "Let's hold off on that decision until we know how much time the fix needs.",
+          "Düzeltmenin ne kadar süreceğini öğrenene kadar bu kararı bekletelim."
+        ],
+        [
+          "I'll map out the remaining work and allow for an extra day of testing.",
+          "Kalan işleri planlayıp test için bir gün fazladan pay bırakacağım."
+        ],
+        [
+          "Good. If anything else comes up, let me know before we go ahead.",
+          "Güzel. Başka bir sorun çıkarsa devam etmeden önce bana haber ver."
+        ],
+        [
+          "Can we work out a new schedule by this afternoon?",
+          "Bu öğleden sonraya kadar yeni bir takvim oluşturabilir miyiz?"
+        ],
+        [
+          "Yes. Then we'll decide when to roll out the update.",
+          "Evet. Sonra güncellemeyi ne zaman kullanıma sunacağımıza karar veririz."
+        ]
+      ],
+      "verbs": [
+        "allow for",
+        "bring forward",
+        "call off",
+        "carry out",
+        "catch up",
+        "come up",
+        "come up against",
+        "fall behind",
+        "follow through",
+        "get down to",
+        "go ahead",
+        "hold off",
+        "hold off on",
+        "hold up",
+        "line up",
+        "map out",
+        "phase in",
+        "phase out",
+        "put off",
+        "roll out",
+        "run into",
+        "stick to",
+        "work on",
+        "work out"
+      ]
+    },
+    {
+      "id": "client-contact",
+      "tr": "Müşteriyle iletişim",
+      "en": "Client calls and replies",
+      "emoji": "📞",
+      "tip": "Birine yanıt vereceğini söylerken get back to kullanabilirsin. Açık bir konuyu takip etmek için tekrar iletişime geçeceksen follow up with uygun olur.",
+      "dialog": [
+        [
+          "Hi, I couldn't get through to billing. Could you put me through?",
+          "Merhaba, faturalandırma ekibine ulaşamadım. Beni bağlayabilir misiniz?"
+        ],
+        [
+          "They're tied up right now. Can I take down your number?",
+          "Şu an meşguller. Numaranızı not edebilir miyim?"
+        ],
+        [
+          "Sure. I just need someone to look into a charge on my invoice.",
+          "Tabii. Faturamdaki bir ücreti inceleyecek birine ihtiyacım var."
+        ],
+        [
+          "I'll pass your message along and ask them to call you back today.",
+          "Mesajınızı iletip bugün sizi geri aramalarını isteyeceğim."
+        ],
+        [
+          "Thanks. Could you also get back to me by email so I have it in writing?",
+          "Teşekkürler. Yazılı olarak da elimde bulunması için e-postayla dönüş yapabilir misiniz?"
+        ],
+        [
+          "Certainly. I'll follow up with you once we've checked the invoice.",
+          "Elbette. Faturayı kontrol ettikten sonra sizinle tekrar iletişime geçeceğim."
+        ]
+      ],
+      "verbs": [
+        "call back",
+        "check in with",
+        "deal with",
+        "fill in",
+        "follow up",
+        "get back to",
+        "get through",
+        "get through to",
+        "look into",
+        "pass along",
+        "put through",
+        "take down",
+        "tie up"
+      ]
+    },
+    {
+      "id": "documents",
+      "tr": "Belgeler ve onay",
+      "en": "Documents and approvals",
+      "emoji": "📝",
+      "tip": "Fill out a form, form doldurmak demektir. Hand in ve turn in belgeyi teslim etmeyi, sign off on ise belgeye veya karara resmî onay vermeyi anlatır.",
+      "dialog": [
+        [
+          "Have you had a chance to look over the draft contract?",
+          "Sözleşme taslağına göz atma fırsatın oldu mu?"
+        ],
+        [
+          "Yes. It needs to spell out who is responsible for delivery.",
+          "Evet. Teslimattan kimin sorumlu olduğunu açıkça belirtmesi gerekiyor."
+        ],
+        [
+          "I'll ask our lawyer to draw up a revised version. Could you fill out the supplier form in the meantime?",
+          "Avukatımızdan gözden geçirilmiş bir sürüm hazırlamasını isteyeceğim. Bu arada tedarikçi formunu doldurabilir misin?"
+        ],
+        [
+          "Sure. I'll hand it in as soon as I have their tax details.",
+          "Tabii. Vergi bilgilerini alır almaz formu teslim edeceğim."
+        ],
+        [
+          "Then the director can sign off on the final contract.",
+          "Sonra müdür sözleşmenin son hâline onay verebilir."
+        ],
+        [
+          "Great. We can proceed with the order as soon as she signs.",
+          "Harika. İmzalar imzalamaz sipariş işlemlerine devam edebiliriz."
+        ]
+      ],
+      "verbs": [
+        "check out",
+        "comply with",
+        "cross out",
+        "draw up",
+        "fill out",
+        "go through",
+        "hand in",
+        "look over",
+        "proceed with",
+        "sign off on",
+        "spell out",
+        "turn in"
+      ]
+    },
+    {
+      "id": "careers",
+      "tr": "Kariyer ve ekip",
+      "en": "Careers and teams",
+      "emoji": "👥",
+      "tip": "Take on, bağlama göre bir görevi üstlenmek veya yeni birini işe almak demektir. Take over, başkasının yürüttüğü bir işi devralmayı anlatır.",
+      "dialog": [
+        [
+          "I heard Maya's stepping down. Who's going to take over her projects?",
+          "Maya'nın görevinden ayrılacağını duydum. Projelerini kim devralacak?"
+        ],
+        [
+          "I'll fill in for her until we take on a new team lead.",
+          "Yeni bir ekip lideri işe alana kadar onun yerine ben bakacağım."
+        ],
+        [
+          "Would you like me to take on the training sessions in the meantime?",
+          "Bu arada eğitim oturumlarını üstlenmemi ister misin?"
+        ],
+        [
+          "That would help. I'll ask Maya to hand over her notes before she leaves.",
+          "Çok iyi olur. Maya'dan ayrılmadan önce notlarını sana devretmesini isteyeceğim."
+        ],
+        [
+          "Thanks. I'll brush up on the material before the first session.",
+          "Teşekkürler. İlk oturumdan önce eğitim materyalini gözden geçirip bilgilerimi tazeleyeceğim."
+        ],
+        [
+          "You can also sit in on Friday's session before you lead one yourself.",
+          "İstersen bir oturumu kendin yönetmeden önce cuma günkü oturuma gözlemci olarak katılabilirsin."
+        ]
+      ],
+      "verbs": [
+        "bring in",
+        "brush up on",
+        "fill in for",
+        "get ahead",
+        "get into",
+        "get off",
+        "hand off",
+        "hand over",
+        "keep up with",
+        "lay off",
+        "make up",
+        "narrow down",
+        "pay off",
+        "pick up",
+        "read up on",
+        "stand in for",
+        "step down",
+        "step in",
+        "take on",
+        "take over",
+        "think back",
+        "turn down"
+      ]
+    },
+    {
+      "id": "negotiation",
+      "tr": "Karar ve müzakere",
+      "en": "Decisions and deals",
+      "emoji": "🤝",
+      "tip": "Boil down to ve come down to bir meselenin özünü veya sonucu belirleyen koşulu anlatabilir. Fall through ise planlanan bir anlaşmanın gerçekleşmediğini ifade eder.",
+      "dialog": [
+        [
+          "The supplier might back out of the deal. Their delivery costs are higher than expected.",
+          "Tedarikçi anlaşmadan çekilebilir. Teslimat maliyetleri beklenenden yüksek."
+        ],
+        [
+          "Can they account for the increase? We need something to back it up.",
+          "Artışın nedenini açıklayabilirler mi? Artışı gerekçelendiren bir belgeye ihtiyacımız var."
+        ],
+        [
+          "It seems to boil down to fuel costs, but we should talk over the other options.",
+          "Görünüşe göre mesele yakıt masraflarına dayanıyor ama diğer seçenekleri de değerlendirelim."
+        ],
+        [
+          "Agreed. If we can iron out the delivery terms, we may still have a deal.",
+          "Katılıyorum. Teslimat koşullarındaki pürüzleri giderebilirsek yine de anlaşabiliriz."
+        ],
+        [
+          "I'll think it through and see if we can come up with a fair offer.",
+          "İyice düşünüp adil bir teklif bulabilir miyiz diye bakacağım."
+        ],
+        [
+          "Good. Let's prepare a backup plan in case the deal falls through.",
+          "Güzel. Anlaşma gerçekleşmezse diye bir yedek plan hazırlayalım."
+        ]
+      ],
+      "verbs": [
+        "account for",
+        "back out of",
+        "back up",
+        "boil down to",
+        "break down",
+        "break into",
+        "call for",
+        "come down to",
+        "come up with",
+        "double down on",
+        "fall through",
+        "iron out",
+        "open up",
+        "rule out",
+        "take off",
+        "talk over",
+        "taper off",
+        "think through",
+        "turn around"
+      ]
+    }
+  ],
+  "travel": [
+    {
+      "id": "flights-and-hotels",
+      "tr": "Uçuş ve konaklama",
+      "en": "Flights and hotels",
+      "emoji": "✈️",
+      "tip": "Check in hem otele veya uçuşa kayıt yaptırmak hem de valizi teslim etmek için kullanılır. Check out of the hotel otelden çıkış yapmak demektir.",
+      "dialog": [
+        [
+          "What time do we have to check out of the hotel tomorrow?",
+          "Yarın otelden saat kaçta çıkmamız gerekiyor?"
+        ],
+        [
+          "By eleven. We can check in for our flight online before we leave.",
+          "En geç on birde. Çıkmadan önce uçuş kaydımızı internetten yapabiliriz."
+        ],
+        [
+          "Good. We’ll still have to check in this suitcase, won’t we?",
+          "Güzel. Bu valizi yine de teslim etmemiz gerekecek, değil mi?"
+        ],
+        [
+          "Yes. The plane takes off at three, so let’s get to the airport by one.",
+          "Evet. Uçak üçte kalkıyor, o yüzden en geç birde havaalanında olalım."
+        ]
+      ],
+      "verbs": [
+        "check in",
+        "check out",
+        "get back",
+        "go back",
+        "leave behind",
+        "line up",
+        "see off",
+        "stop over",
+        "take off"
+      ]
+    },
+    {
+      "id": "getting-around",
+      "tr": "Trafik ve toplu taşıma",
+      "en": "Getting around",
+      "emoji": "🚍",
+      "tip": "Otobüs veya trene get on ile biner, get off ile inersin. Araba veya taksi için genellikle get in ve get out of kullanılır.",
+      "dialog": [
+        [
+          "Could you pick me up at the station? I’ll get off the train at six.",
+          "Beni istasyondan alabilir misin? Trenden altıda ineceğim."
+        ],
+        [
+          "I can, but traffic is backing up near the main entrance.",
+          "Alabilirim ama ana girişin yakınında trafik sıkışıyor."
+        ],
+        [
+          "I’ll wait by the side entrance. Watch out for the bus lane there.",
+          "Yan girişte beklerim. Oradaki otobüs şeridine dikkat et."
+        ],
+        [
+          "Okay. I’ll pull up by the café so you can get in safely.",
+          "Tamam. Arabayı kafenin önünde durdururum, rahatça binersin."
+        ]
+      ],
+      "verbs": [
+        "back up",
+        "break down",
+        "catch up",
+        "cut in",
+        "drive off",
+        "drop off",
+        "get around",
+        "get in",
+        "get off",
+        "get on",
+        "get out of",
+        "hold on",
+        "look out",
+        "look out for",
+        "pass by",
+        "pick up",
+        "pull away",
+        "pull out",
+        "pull over",
+        "pull up",
+        "run over",
+        "turn around",
+        "watch out",
+        "watch out for"
+      ]
+    },
+    {
+      "id": "weekend-trips",
+      "tr": "Gezi ve kısa kaçamaklar",
+      "en": "Weekend trips",
+      "emoji": "🗺️",
+      "tip": "Set off yola çıkmak, show someone around birine etrafı gezdirmektir. Show around ile kimi gezdirdiğini fiil ile around arasına koyarsın.",
+      "dialog": [
+        [
+          "I’d like to get away for the weekend. How about visiting Deniz?",
+          "Hafta sonu bir yerlere kaçmak istiyorum. Deniz’i ziyaret etmeye ne dersin?"
+        ],
+        [
+          "Good idea. She just moved in and offered to show us around.",
+          "İyi fikir. Yeni evine daha yeni taşındı ve bize etrafı gezdirmeyi teklif etti."
+        ],
+        [
+          "Let’s set off early. I don’t want to miss out on the old town market.",
+          "Erken yola çıkalım. Eski şehrin pazarını kaçırmak istemiyorum."
+        ],
+        [
+          "We can stay over at her place and come back on Sunday.",
+          "Gece onun evinde kalıp pazar günü dönebiliriz."
+        ]
+      ],
+      "verbs": [
+        "come back",
+        "get away",
+        "get away from",
+        "head out",
+        "look around",
+        "miss out on",
+        "move in",
+        "move out",
+        "set off",
+        "set out",
+        "show around",
+        "stay over",
+        "take along",
+        "turn back",
+        "walk around"
+      ]
+    }
+  ],
+  "social": [
+    {
+      "id": "meeting-up",
+      "tr": "Buluşma ve davet",
+      "en": "Meeting up",
+      "emoji": "☕",
+      "tip": "Birinin evine davet ederken come over, kısa süreliğine uğramaktan söz ederken drop by veya pop in kullanabilirsin. Meet up ise buluşacağın yerden bağımsızdır.",
+      "dialog": [
+        [
+          "I bumped into Ece yesterday. We should all get together this weekend.",
+          "Dün Ece’ye rastladım. Bu hafta sonu hep birlikte buluşalım."
+        ],
+        [
+          "Good idea. Why don’t you both come over on Saturday?",
+          "İyi fikir. Cumartesi ikiniz de bize gelsene?"
+        ],
+        [
+          "Can I bring my cousin along? She’s visiting for a few days.",
+          "Kuzenimi de getirebilir miyim? Birkaç günlüğüne ziyarete geldi."
+        ],
+        [
+          "Of course. Come around seven, and we can catch up over dinner.",
+          "Tabii. Yedi gibi gelin, yemekte biraz hasret gideririz."
+        ],
+        [
+          "Great. I might drop by the bakery on the way.",
+          "Harika. Yolda fırına uğrayabilirim."
+        ],
+        [
+          "Perfect. I’m looking forward to seeing you all.",
+          "Harika. Hepinizi görmeyi dört gözle bekliyorum."
+        ]
+      ],
+      "verbs": [
+        "bring along",
+        "bump into",
+        "catch up",
+        "catch up with",
+        "come along",
+        "come over",
+        "come round",
+        "drop by",
+        "get together",
+        "go out",
+        "hang around",
+        "hang out",
+        "invite over",
+        "let in",
+        "look forward to",
+        "meet up",
+        "pop in",
+        "put on",
+        "put up",
+        "run into",
+        "show up",
+        "stick around",
+        "take out",
+        "turn up"
+      ]
+    },
+    {
+      "id": "relationships",
+      "tr": "İlişkiler ve aile",
+      "en": "Relationships",
+      "emoji": "🤝",
+      "tip": "Fall out with someone, biriyle tartışıp aranın açılması demektir. Break up with someone romantik bir ilişkiyi bitirmeyi anlatır. Make up with someone barışmak, make up for something ise telafi etmektir.",
+      "dialog": [
+        [
+          "Are you and Deniz getting along again?",
+          "Deniz’le aranız yeniden düzeldi mi?"
+        ],
+        [
+          "Yes. We fell out over the trip, but we made up yesterday.",
+          "Evet. Gezi yüzünden aramız açılmıştı ama dün barıştık."
+        ],
+        [
+          "What helped you two sort things out?",
+          "Aranızı düzeltmenize ne yardımcı oldu?"
+        ],
+        [
+          "He opened up about why he felt left out.",
+          "Kendini neden dışlanmış hissettiğini açıkça anlattı."
+        ],
+        [
+          "I’m glad you didn’t let one argument come between you.",
+          "Tek bir tartışmanın aranızı bozmasına izin vermemenize sevindim."
+        ],
+        [
+          "Me too. We’re ready to move on.",
+          "Ben de. Artık bu konuyu geride bırakmaya hazırız."
+        ]
+      ],
+      "verbs": [
+        "ask out",
+        "break up",
+        "bring back",
+        "bring up",
+        "come between",
+        "fall out",
+        "get along",
+        "get on with",
+        "go out with",
+        "hold back",
+        "leave out",
+        "look back on",
+        "make up",
+        "make up for",
+        "move on",
+        "open up",
+        "settle down",
+        "split up",
+        "take after",
+        "take to",
+        "work out"
+      ]
+    },
+    {
+      "id": "conversation",
+      "tr": "Konuşma ve itiraz",
+      "en": "Speaking up",
+      "emoji": "📞",
+      "tip": "What are you getting at? karşıdakinin ne ima ettiğini sorar ve sert duyulabilir. Telefonda ses az geliyorsa Could you speak up a bit? daha uygun bir ricadır.",
+      "dialog": [
+        [
+          "Hi, thanks for picking up. Can we talk about tomorrow’s plan?",
+          "Merhaba, telefonu açtığın için sağ ol. Yarınki planı konuşabilir miyiz?"
+        ],
+        [
+          "Sure. Could you speak up a bit? I’m on the bus.",
+          "Tabii. Biraz daha yüksek sesle konuşabilir misin? Otobüsteyim."
+        ],
+        [
+          "I went along with the plan yesterday, but the tickets are too expensive.",
+          "Dün planı kabul ettim ama biletler çok pahalı."
+        ],
+        [
+          "What are you getting at? Do you want to go somewhere else?",
+          "Ne demek istiyorsun? Başka bir yere mi gitmek istiyorsun?"
+        ],
+        [
+          "Yes. Can I send you a cheaper option before you hang up?",
+          "Evet. Telefonu kapatmadan önce sana daha ucuz bir seçenek gönderebilir miyim?"
+        ],
+        [
+          "Go ahead. I’ll take a look when I get home.",
+          "Tabii, gönder. Eve varınca bakarım."
+        ]
+      ],
+      "verbs": [
+        "break off",
+        "come on",
+        "face up to",
+        "get at",
+        "give in",
+        "go along with",
+        "hang up",
+        "listen in",
+        "pick up",
+        "put down",
+        "put up with",
+        "show off",
+        "speak up",
+        "stand out",
+        "turn on",
+        "walk away",
+        "walk out"
+      ]
+    },
+    {
+      "id": "support",
+      "tr": "Yardım ve dayanışma",
+      "en": "Helping each other",
+      "emoji": "🫶",
+      "tip": "Stand by someone zor zamanda onun yanında olmak, stand up for someone ise onu savunmak demektir. Stand up to someone, baskı uygulayan kişiye karşı geri adım atmamayı anlatır.",
+      "dialog": [
+        [
+          "Could you look after my dog while I’m away this weekend?",
+          "Bu hafta sonu ben yokken köpeğime bakabilir misin?"
+        ],
+        [
+          "Of course. You can count on me.",
+          "Tabii. Bana güvenebilirsin."
+        ],
+        [
+          "Thanks. Would you also look in on my dad on Sunday?",
+          "Sağ ol. Pazar günü babama da bir uğrayıp nasıl olduğuna bakar mısın?"
+        ],
+        [
+          "I will. If he needs anything, I’ll reach out to your sister.",
+          "Uğrarım. Bir şeye ihtiyacı olursa kız kardeşine ulaşırım."
+        ],
+        [
+          "You always come through for us.",
+          "İhtiyacımız olduğunda hep yardımımıza yetişiyorsun."
+        ],
+        [
+          "That’s what neighbours do. We stick together.",
+          "Komşuluk böyle bir şey. Birbirimize destek oluruz."
+        ]
+      ],
+      "verbs": [
+        "check up on",
+        "come through",
+        "count on",
+        "fight back",
+        "get down",
+        "let down",
+        "look after",
+        "look down on",
+        "look in on",
+        "look up to",
+        "reach out",
+        "stand by",
+        "stand up for",
+        "stand up to",
+        "stick together",
+        "stick up for",
+        "take on",
+        "team up"
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "id": "devices",
+      "tr": "Cihaz ve bağlantı",
+      "en": "Devices and connections",
+      "emoji": "🛠️",
+      "tip": "You're breaking up derken karşı tarafın sesinin kesik geldiğini söylersin. Your audio keeps cutting out ise sesin ara ara tamamen kesildiğini anlatır.",
+      "dialog": [
+        [
+          "You're breaking up. Is your connection cutting out again?",
+          "Sesin kesik kesik geliyor. Bağlantın yine mi kesiliyor?"
+        ],
+        [
+          "Yes, and the video app froze up when a warning popped up.",
+          "Evet, bir uyarı çıktığında görüntülü görüşme uygulaması da dondu."
+        ],
+        [
+          "Back up your notes, then shut down the laptop and boot it up again.",
+          "Notlarını yedekle, sonra dizüstü bilgisayarı kapatıp yeniden aç."
+        ],
+        [
+          "Should I plug in the network cable before I rejoin?",
+          "Tekrar katılmadan önce ağ kablosunu takayım mı?"
+        ],
+        [
+          "Yes. If the call times out again, we can work around it by calling from our phones.",
+          "Evet. Görüşme tekrar zaman aşımına uğrarsa telefonlarımızdan arayarak sorunu aşabiliriz."
+        ],
+        [
+          "Good idea. I'll send you a new link once I'm back online.",
+          "İyi fikir. Yeniden bağlanınca sana yeni bir bağlantı göndereceğim."
+        ]
+      ],
+      "verbs": [
+        "back up",
+        "boot up",
+        "break up",
+        "cut out",
+        "freeze up",
+        "go off",
+        "plug in",
+        "pop up",
+        "power down",
+        "shut down",
+        "time out",
+        "work around"
+      ]
+    },
+    {
+      "id": "accounts",
+      "tr": "Hesap ve uygulamalar",
+      "en": "Accounts and apps",
+      "emoji": "📱",
+      "tip": "Sign up ilk kez kaydolmayı, log in mevcut hesabına giriş yapmayı, log out ise oturumu kapatmayı anlatır.",
+      "dialog": [
+        [
+          "Do I need to sign up to see the course materials?",
+          "Ders materyallerini görmek için kaydolmam gerekiyor mu?"
+        ],
+        [
+          "Yes. Set up an account with your school email address.",
+          "Evet. Okul e-posta adresinle bir hesap oluştur."
+        ],
+        [
+          "I've got a verification email. Where do I key in the code?",
+          "Doğrulama e-postası geldi. Kodu nereye yazacağım?"
+        ],
+        [
+          "Scroll down to the bottom of the sign-up page. Then you can log in.",
+          "Kayıt sayfasının en altına kaydır. Ondan sonra giriş yapabilirsin."
+        ],
+        [
+          "Can I opt out of promotional emails in my account settings?",
+          "Hesap ayarlarından tanıtım e-postalarını almayı durdurabilir miyim?"
+        ],
+        [
+          "Yes. And remember to log out if you're on a shared computer.",
+          "Evet. Ortak bir bilgisayar kullanıyorsan çıkış yapmayı da unutma."
+        ]
+      ],
+      "verbs": [
+        "filter out",
+        "key in",
+        "log in",
+        "log on",
+        "log out",
+        "opt out of",
+        "scroll down",
+        "set up",
+        "sign up",
+        "swipe up",
+        "zoom in",
+        "zoom out"
+      ]
+    }
+  ],
+  "money": [
+    {
+      "id": "prices-shopping",
+      "tr": "Fiyatlar ve alışveriş",
+      "en": "Prices and shopping",
+      "emoji": "🛍️",
+      "tip": "Fiyat kendiliğinden düşerse the price went down denir. Mağaza indirim yaparsa the shop marked it down kullanılır. Kartla ödeme başarıyla gerçekleştiğinde the payment went through diyebilirsin.",
+      "dialog": [
+        [
+          "Did you shop around before buying the coat?",
+          "Montu almadan önce farklı mağazalara baktın mı?"
+        ],
+        [
+          "Yes. I waited until this shop marked it down.",
+          "Evet. Bu mağazanın indirim yapmasını bekledim."
+        ],
+        [
+          "Did you factor in the delivery charge?",
+          "Kargo ücretini de hesaba kattın mı?"
+        ],
+        [
+          "I did. It was still cheaper than the other ones.",
+          "Kattım. Yine de diğerlerinden ucuzdu."
+        ],
+        [
+          "Did the payment go through this time?",
+          "Ödeme bu sefer gerçekleşti mi?"
+        ],
+        [
+          "Yes, and I can take the coat back to the shop if it doesn’t fit.",
+          "Evet, üstelik üzerime olmazsa montu mağazaya iade edebilirim."
+        ]
+      ],
+      "verbs": [
+        "drop off",
+        "factor in",
+        "fork out",
+        "go down",
+        "go through",
+        "go up",
+        "mark down",
+        "mark up",
+        "pick up",
+        "ring up",
+        "shell out",
+        "shop around",
+        "take back"
+      ]
+    },
+    {
+      "id": "budget-debt",
+      "tr": "Bütçe ve borçlar",
+      "en": "Budgets and debt",
+      "emoji": "💳",
+      "tip": "Pay someone back, birine borcunu geri ödemek demektir. Pay off a loan ise bir kredinin kalan borcunu tamamen kapatmayı anlatır.",
+      "dialog": [
+        [
+          "How are we going to save up for the deposit?",
+          "Depozito için nasıl para biriktireceğiz?"
+        ],
+        [
+          "We could put aside a little each month and cut back on takeaways.",
+          "Her ay biraz para ayırıp dışarıdan yemek söylemeyi azaltabiliriz."
+        ],
+        [
+          "True. Those small orders add up fast.",
+          "Doğru. O küçük siparişlerin toplamı hızla büyüyor."
+        ],
+        [
+          "Let’s work out what we can save after rent and bills.",
+          "Kira ve faturalardan sonra ne kadar biriktirebileceğimizi hesaplayalım."
+        ],
+        [
+          "I’ll chip in extra once I’ve paid off my card.",
+          "Kredi kartı borcumu kapatınca ben biraz daha fazla katkıda bulunurum."
+        ],
+        [
+          "Great. We can settle up at the end of each month.",
+          "Harika. Her ayın sonunda hesaplaşırız."
+        ]
+      ],
+      "verbs": [
+        "add up",
+        "bail out",
+        "cash out",
+        "chip in",
+        "close out",
+        "come into",
+        "cut back on",
+        "look up",
+        "max out",
+        "pay back",
+        "pay off",
+        "put aside",
+        "rack up",
+        "run up",
+        "save up",
+        "settle up",
+        "take out",
+        "work out",
+        "write off"
+      ]
+    }
+  ],
+  "yds": [
+    {
+      "id": "cause-change",
+      "tr": "Neden ve değişim",
+      "en": "Causes and changes",
+      "emoji": "📰",
+      "tip": "Bring about a change değişimi meydana getirmek, bring down a cost ise maliyeti düşürmek demektir. YDS’de bu iki fiili nesneleriyle birlikte okumak anlamı ayırt etmeyi kolaylaştırır.",
+      "dialog": [
+        [
+          "What brought about the changes at the library?",
+          "Kütüphanedeki değişikliklere ne yol açtı?"
+        ],
+        [
+          "Visitor numbers were falling off, so we changed over to a schedule that keeps us open later.",
+          "Ziyaretçi sayısı düşüyordu. Bu yüzden akşamları daha geç kapanmaya başladık."
+        ],
+        [
+          "Did you bring down the running costs too?",
+          "İşletme giderlerini de düşürdünüz mü?"
+        ],
+        [
+          "A little. We did away with paper notices and switched to email.",
+          "Biraz. Kâğıt duyuruları kaldırıp e-postaya geçtik."
+        ],
+        [
+          "Will that be enough to keep the branch from closing down?",
+          "Bu, şubenin kapanmasını engellemeye yeter mi?"
+        ],
+        [
+          "We hope so. We’re building up a steady group of evening visitors.",
+          "Umarız. Akşamları düzenli gelen bir ziyaretçi kitlesi oluşturmaya başladık."
+        ]
+      ],
+      "verbs": [
+        "bring about",
+        "bring down",
+        "build up",
+        "change over",
+        "close down",
+        "die out",
+        "do away with",
+        "do with",
+        "fall off",
+        "force out",
+        "give off",
+        "keep up",
+        "make over",
+        "play down",
+        "turn over",
+        "wipe out"
+      ]
+    },
+    {
+      "id": "emergency-response",
+      "tr": "Zor durumlar",
+      "en": "Handling setbacks",
+      "emoji": "🧭",
+      "tip": "Cope with a problem bir sorunla başa çıkmak, pull through ise ağır bir hastalığı veya ciddi bir krizi atlatmaktır. Hold out, yardım gelene ya da bir kaynak tükenene dek dayanmayı anlatabilir.",
+      "dialog": [
+        [
+          "How did you cope when the storm cut off the power?",
+          "Fırtınada elektrik kesilince nasıl idare ettiniz?"
+        ],
+        [
+          "We had to do without heating, but the battery held out through the night.",
+          "Isınmadan idare etmek zorunda kaldık ama batarya bütün gece dayandı."
+        ],
+        [
+          "Could you make out what the emergency announcement said?",
+          "Acil durum anonsunda ne dediklerini anlayabildiniz mi?"
+        ],
+        [
+          "Part of it. They’d sent for a repair crew, so we stayed inside.",
+          "Bir kısmını. Onarım ekibi çağırmışlardı, biz de içeride kaldık."
+        ],
+        [
+          "Could you rely on the radio for updates after that?",
+          "Sonrasında gelişmeleri radyodan takip edebildiniz mi?"
+        ],
+        [
+          "Yes. By morning the sun had broken through the clouds and the lights were back on.",
+          "Evet. Sabah olduğunda güneş bulutların arasından çıkmış, elektrik de geri gelmişti."
+        ]
+      ],
+      "verbs": [
+        "break out",
+        "break through",
+        "care for",
+        "cope with",
+        "cut off",
+        "depend on",
+        "do without",
+        "get away with",
+        "hold out",
+        "make for",
+        "make out",
+        "pull through",
+        "put up",
+        "rely on",
+        "run down",
+        "send for"
+      ]
+    }
+  ]
+}

@@ -1644,6 +1644,8 @@ body.novel-focus .novel-pop:not(.is-inline) .novel-pop-actions { background: var
 .phr-total { margin: var(--space-2) 0 var(--space-3); color: var(--muted); font-size: .88rem; }
 .phr-cat { margin-bottom: var(--space-4); }
 .phr-cat h2 { margin: 0 0 var(--space-2); font: 800 1.05rem/1.2 var(--font-display); }
+.phr-cat .phr-section-head h2 { margin: 0; }
+.phr-cat .phr-category-link { display: inline-flex; align-items: center; min-height: var(--tap); margin: 0; white-space: nowrap; }
 .phr-tiles { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .phr-tile { display: flex; align-items: center; gap: var(--space-3); padding: 10px var(--space-3); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-decoration: none; min-width: 0; }
 .phr-tile:hover { outline: 2px solid var(--primary-soft); }
@@ -1668,6 +1670,7 @@ body.novel-focus .novel-pop:not(.is-inline) .novel-pop-actions { background: var
 .phr-group { margin-bottom: var(--space-4); }
 .phr-group h2 { display: grid; gap: 1px; margin-bottom: var(--space-2); }
 .phr-group h2 small { color: var(--muted); font: 500 .82rem/1.2 var(--font); }
+.phr-group h2 a { color: var(--secondary-text); }
 .phr-bubble { justify-self: start; max-width: 88%; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: var(--surface-2); }
 .phr-bubble.is-right { justify-self: end; border-radius: 14px 14px 4px 14px; background: var(--primary-soft); }
 .phr-bubble p, .phr-about p { margin: 0; line-height: 1.35; }
@@ -1725,7 +1728,13 @@ button.phr-card { width: 100%; border: 0; color: inherit; cursor: pointer; }
 .phr-day .phr-from { margin: 0; }
 .phr-day .phr-row-tools { margin-top: 4px; }
 .phr-dialog-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); }
+@media (max-width: 380px) {
+  .phr-dialog .phr-section-head { flex-wrap: wrap; }
+  .phr-dialog-tools { justify-content: flex-start; }
+}
 .phr-role-hint { margin: 0; }
+.phr-role-reveal { display: none; margin-top: var(--space-2); }
+.phr-dialog.is-role .phr-bubble.is-right:not(.is-shown) .phr-role-reveal { display: inline-flex; }
 .phr-bubble-tools { display: flex; gap: 4px; margin-top: 4px; }
 .phr-bubble-tools .audio-button { width: 44px; height: 44px; }
 /* A consistent touch area for compact actions, including generated cards. */
@@ -2003,7 +2012,7 @@ select#today-goal, .tutor-scenario select { min-height: var(--tap); }
     </div>
     <div class="view-head" id="phrasal-heading" hidden>
       <h1 id="phrasal-title" tabindex="-1" data-i18n="phrasal.title">Phrasal verbs</h1>
-      <p class="lead" data-i18n="phrasal.lead">Explore phrasal verbs by topic, with Turkish meanings and bilingual examples.</p>
+      <p class="lead" data-i18n="phrasal.lead">Pick a situation, practise a short dialogue and study its verbs with cards.</p>
     </div>
     <div class="js-only" id="phrases-app"></div>
   </section>
@@ -2770,7 +2779,8 @@ const STRINGS = {
     'novel.fileHint': 'The books in novels/ open automatically when the page is opened from its web address. Opened as a file, choose the PDF yourself.',
     'phrases.title': 'Phrases',
     'phrasal.title': 'Phrasal verbs',
-    'phrasal.lead': 'Explore phrasal verbs by topic, with Turkish meanings and bilingual examples.',
+    'phrasal.lead': 'Pick a situation, practise a short dialogue and study its verbs with cards.',
+    'phrasal.today': 'Phrasal verb of the day', 'phrasal.categoryAll': 'View all', 'phrasal.categoryLink': 'View all in {name}',
     'phrasal.search': 'Search phrasal verbs in English or Turkish',
     'phrasal.searchPh': 'e.g. pick up, ertelemek',
     'phrasal.total': '{v} verbs · {n} uses · {d} learned',
@@ -2781,6 +2791,7 @@ const STRINGS = {
     'phrases.search': 'Search English or Turkish',
     'phrases.searchPh': 'Search a phrase, in English or Turkish…',
     'phrases.topicLabel': 'Topic',
+    'phrases.roleReveal': 'Show the English line',
     'phrases.allTopics': 'All topics', 'phrases.total': '{t} topics · {n} phrases · {d} learned', 'phrases.found': '{n} phrases found', 'phrases.cat.people': 'People and small talk', 'phrases.cat.time': 'Time and numbers', 'phrases.cat.life': 'Everyday life', 'phrases.cat.out': 'Out and about', 'phrases.cat.mind': 'Ideas and feelings', 'phrases.cat.work': 'Work and paperwork', 'phrases.cat.street': 'Daily speaking and street talk', 'phrases.today': 'Phrase of the day', 'phrases.role': 'Role play', 'phrases.roleHint': 'You are the green side. Say the line in English, then tap to check.', 'phrases.progress': '{d} / {n} learned', 'phrases.study': 'Study with cards', 'phrases.studyAgain': 'Study again', 'phrases.dialog': 'Short dialogue', 'phrases.main': 'Phrases', 'phrases.about': 'About this topic', 'phrases.links': 'Videos and links ({n})', 'phrases.video': '▶ Video', 'phrases.source': '↗ Link', 'phrases.answers': 'Sample answers ({n})', 'phrases.answersTitle': 'Sample answers', 'phrases.learn': 'Mark as learned', 'phrases.studyDone': '{n} phrases done', 'phrases.backTopic': 'Back to the topic', 'phrases.tapHint': 'Say it in English, then tap',
     'mode.phrases': '40 everyday topics and 719 practical conversation patterns.',
     'nav.home': 'Home', 'nav.words': 'Words', 'nav.quiz': 'Quiz', 'nav.reading': 'Reading', 'nav.settings': 'Settings',
@@ -3001,7 +3012,8 @@ const STRINGS = {
     'novel.fileHint': 'novels/ klasöründeki kitaplar sayfa internet adresinden açılınca kendiliğinden yüklenir. Sayfayı dosya olarak açtıysan PDF’i kendin seç.',
     'phrases.title': 'İfadeler',
     'phrasal.title': 'Phrasal Verbs',
-    'phrasal.lead': 'Phrasal verb’leri konulara göre keşfet. Türkçe anlamları ve iki dilli örneklerle çalış.',
+    'phrasal.lead': 'Bir durum seç, kısa bir diyalogla pratik yap ve fiilleri kartlarla çalış.',
+    'phrasal.today': 'Günün fiili', 'phrasal.categoryAll': 'Tümünü gör', 'phrasal.categoryLink': '{name} bölümünün tümünü gör',
     'phrasal.search': 'İngilizce veya Türkçe phrasal verb ara',
     'phrasal.searchPh': 'Örn. pick up, ertelemek',
     'phrasal.total': '{v} fiil · {n} kullanım · {d} öğrenildi',
@@ -3012,6 +3024,7 @@ const STRINGS = {
     'phrases.search': 'İfade veya Türkçe ara',
     'phrases.searchPh': 'İngilizce ya da Türkçe ifade ara…',
     'phrases.topicLabel': 'Konu',
+    'phrases.roleReveal': 'İngilizcesini göster',
     'phrases.allTopics': 'Tüm konular', 'phrases.total': '{t} konu · {n} ifade · {d} tanesi öğrenildi', 'phrases.found': '{n} ifade bulundu', 'phrases.cat.people': 'İnsanlar ve sohbet', 'phrases.cat.time': 'Zaman ve sayılar', 'phrases.cat.life': 'Günlük hayat', 'phrases.cat.out': 'Dışarıda', 'phrases.cat.mind': 'Fikirler ve duygular', 'phrases.cat.work': 'İş ve resmî işler', 'phrases.cat.street': 'Günlük konuşma ve sokak dili', 'phrases.today': 'Günün ifadesi', 'phrases.role': 'Rol yap', 'phrases.roleHint': 'Yeşil taraf sensin. Cümleyi İngilizce söyle, sonra kontrol etmek için dokun.', 'phrases.progress': '{d} / {n} öğrenildi', 'phrases.study': 'Kartlarla çalış', 'phrases.studyAgain': 'Yeniden çalış', 'phrases.dialog': 'Kısa diyalog', 'phrases.main': 'İfadeler', 'phrases.about': 'Bu konu hakkında', 'phrases.links': 'Videolar ve bağlantılar ({n})', 'phrases.video': '▶ Video', 'phrases.source': '↗ Bağlantı', 'phrases.answers': 'Cevap örnekleri ({n})', 'phrases.answersTitle': 'Cevap örnekleri', 'phrases.learn': 'Öğrenildi olarak işaretle', 'phrases.studyDone': '{n} ifade tamamlandı', 'phrases.backTopic': 'Konuya dön', 'phrases.tapHint': 'İngilizcesini söyle, sonra dokun',
     'mode.phrases': '40 günlük yaşam konusu ve 719 pratik konuşma kalıbı.',
     'card.photo': 'Görsel',
@@ -3801,8 +3814,17 @@ const Phrases = {
   timer: 0,
   study: null,
   init() {
-    this.topics = (readJsonScript('phrase-data') || {}).topics || [];
-    this.phrasalIds = new Set(this.topics.filter(topic => topic.cat === 'phrasal').flatMap(topic => this.items(topic).map(item => item.id)));
+    const data = readJsonScript('phrase-data') || {};
+    this.topics = data.topics || [];
+    const lessons = this.topics.filter(topic => topic.cat === 'phrasal');
+    this.phrasalIds = new Set(lessons.flatMap(topic => this.items(topic).map(item => item.id)));
+    // Keep the earlier category and study URLs available as full category overviews.
+    this.phrasalCategories = (data.phrasalCategories || []).map(category => ({
+      ...category, cat: 'phrasal', dialog: [], intro: [], links: [],
+      groups: lessons.filter(topic => topic.category === category.id).map(topic => ({
+        h: [topic.en, topic.tr], href: this.topicHref(topic), items: this.items(topic)
+      }))
+    }));
     try { this.learned = JSON.parse(Store.read(this.KEY) || '{}') || {}; } catch (_) { this.learned = {}; }
     const app = $('#phrases-app');
     app.addEventListener('click', event => this.click(event));
@@ -3826,7 +3848,7 @@ const Phrases = {
     this.phrasal = section === 'phrasal-verbs';
     const id = this.phrasal ? child : section;
     const mode = this.phrasal ? submode : child;
-    const topic = this.topics.find(item => item.id === id && (item.cat === 'phrasal') === this.phrasal);
+    const topic = this.hubTopics().find(item => item.id === id) || (this.phrasal && this.phrasalCategories.find(item => item.id === id));
     const view = $('.view[data-view="phrases"]');
     $('#phrases-title').parentElement.hidden = Boolean(topic || this.phrasal);
     $('#phrasal-heading').hidden = Boolean(topic || !this.phrasal);
@@ -3852,34 +3874,45 @@ const Phrases = {
   renderHub() {
     const phrasal = this.phrasal;
     const topics = this.hubTopics();
+    const sections = phrasal
+      ? this.phrasalCategories.map(category => {
+        const title = lang === 'tr' ? category.tr : category.en;
+        return { title, category, topics: topics.filter(topic => topic.category === category.id) };
+      })
+      : this.CATS.map(cat => ({ title: t('phrases.cat.' + cat), topics: topics.filter(topic => topic.cat === cat) }));
     this.fill(
       h('div', { class: 'phr-search' },
         h('label', { class: 'visually-hidden', for: 'phrase-search', text: t(phrasal ? 'phrasal.search' : 'phrases.search') }),
         h('input', { id: 'phrase-search', type: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', placeholder: t(phrasal ? 'phrasal.searchPh' : 'phrases.searchPh'), value: '' })),
       h('p', { id: 'phr-summary', class: 'phr-total', text: this.hubSummary(topics) }),
-      phrasal ? null : this.dayCard(topics),
+      this.dayCard(topics),
       h('p', { id: 'phr-result-count', class: 'phr-total', role: 'status', hidden: true }),
       h('div', { id: 'phr-results', hidden: true }),
-      h('div', { id: 'phr-hub' }, phrasal
-        ? [h('div', { class: 'phr-tiles' }, topics.map(topic => this.tile(topic))),
-          h('p', { class: 'phr-total' }, h('a', { class: 'phr-from', href: '#grammar/pv', text: t('phrasal.grammar') }))]
-        : [h('p', { class: 'phr-total' }, h('a', { class: 'button', href: this.PHRASAL_HUB, text: t('phrasal.title') })),
-          ...this.CATS.map(cat => h('section', { class: 'phr-cat' },
-            h('h2', { text: t('phrases.cat.' + cat) }),
-            h('div', { class: 'phr-tiles' }, topics.filter(topic => topic.cat === cat).map(topic => this.tile(topic)))))]));
+      h('div', { id: 'phr-hub' },
+        phrasal ? null : h('p', { class: 'phr-total' }, h('a', { class: 'button', href: this.PHRASAL_HUB, text: t('phrasal.title') })),
+        sections.map(({ title, category, topics }) => h('section', { class: 'phr-cat' },
+          category ? h('div', { class: 'phr-section-head' }, h('h2', { text: title }),
+            h('a', { class: 'phr-from phr-category-link', href: this.topicHref(category), 'aria-label': t('phrasal.categoryLink', { name: title }), text: t('phrasal.categoryAll') }))
+            : h('h2', { text: title }),
+          h('div', { class: 'phr-tiles' }, topics.map(topic => this.tile(topic))))),
+        phrasal ? h('p', { class: 'phr-total' }, h('a', { class: 'phr-from', href: '#grammar/pv', text: t('phrasal.grammar') })) : null));
     this.query = '';
   },
-  /* The same phrase all day: one with sample answers, so there is something to say back. */
+  /* Keep one useful example visible throughout the day. */
   dayCard(topics) {
-    const pool = topics.flatMap(topic => this.items(topic).filter(item => item.ans).map(item => [topic, item]));
+    const pool = topics.flatMap(topic => this.items(topic).filter(item => this.phrasal ? item.ex : item.ans).map(item => [topic, item]));
     if (!pool.length) return null;
     const [topic, item] = pool[Review.today() % pool.length];
+    const spoken = this.phrasal ? this.spoken(item) : item.en;
     return h('section', { class: 'phr-day', id: 'phr-day' },
-      h('div', { class: 'phr-section-head' }, h('h2', { text: t('phrases.today') }), h('a', { class: 'phr-from', href: '#phrases/' + topic.id, text: topic.emoji + ' ' + topic.tr })),
+      h('div', { class: 'phr-section-head' }, h('h2', { text: t(this.phrasal ? 'phrasal.today' : 'phrases.today') }),
+        h('a', { class: 'phr-from', href: this.topicHref(topic), text: topic.emoji + ' ' + topic.tr })),
       h('p', { class: 'phr-en', lang: 'en', text: item.en }),
       h('p', { class: 'phr-tr', lang: 'tr', text: item.tr }),
-      h('details', { class: 'phr-answers' }, h('summary', { text: t('phrases.answers', { n: item.ans.length }) }), this.answers(item)),
-      h('div', { class: 'phr-row-tools' }, this.listen(item.en), Pron.button(item.en, 'audio-button')));
+      this.phrasal ? h('p', { class: 'phr-ex', lang: 'en', text: item.ex[0] }) : null,
+      this.phrasal ? h('p', { class: 'phr-ex-tr', lang: 'tr', text: item.ex[1] }) : null,
+      item.ans ? h('details', { class: 'phr-answers' }, h('summary', { text: t('phrases.answers', { n: item.ans.length }) }), this.answers(item)) : null,
+      h('div', { class: 'phr-row-tools' }, this.listen(spoken), Pron.button(spoken, 'audio-button')));
   },
   tile(topic) {
     const total = this.items(topic).length;
@@ -3904,8 +3937,12 @@ const Phrases = {
     if (day) day.hidden = Boolean(this.query);
     if (!this.query) { status.textContent = ''; box.replaceChildren(); return; }
     const found = [];
-    for (const topic of this.hubTopics()) for (const item of this.items(topic)) {
-      if (normalize([item.en, item.tr, item.ex ? item.ex.join(' ') : '', topic.tr, topic.en].join(' ')).includes(this.query)) found.push([topic, item]);
+    for (const topic of this.hubTopics()) {
+      const category = this.phrasal && this.phrasalCategories.find(entry => entry.id === topic.category);
+      const context = [topic.tr, topic.en, category?.tr, category?.en].join(' ');
+      for (const item of this.items(topic)) {
+        if (normalize([item.en, item.tr, item.ex?.join(' '), context].join(' ')).includes(this.query)) found.push([topic, item]);
+      }
     }
     if (this.phrasal) found.sort(([, a], [, b]) => Number(normalize(b.en).includes(this.query)) - Number(normalize(a.en).includes(this.query)) || a.en.localeCompare(b.en, 'en'));
     status.textContent = t(this.phrasal ? (found.length ? 'phrasal.found' : 'phrasal.none') : 'phrases.found', { n: found.length });
@@ -3933,10 +3970,11 @@ const Phrases = {
             h('button', { type: 'button', class: 'button small', 'data-role': '1', 'aria-pressed': 'false' }, icon('mic'), h('span', { text: t('phrases.role') })))),
         h('p', { class: 'hint phr-role-hint', hidden: true, text: t('phrases.roleHint') }),
         topic.dialog.map(([en, tr], index) => h('div', { class: 'phr-bubble' + (index % 2 ? ' is-right' : '') },
-          h('p', { class: 'phr-bubble-en', lang: 'en', text: en }), h('p', { class: 'phr-bubble-tr', lang: 'tr', text: tr }),
+          h('p', { class: 'phr-bubble-en', tabindex: index % 2 ? '-1' : null, lang: 'en', text: en }), h('p', { class: 'phr-bubble-tr', lang: 'tr', text: tr }),
+          index % 2 ? h('button', { class: 'button small phr-role-reveal', type: 'button', 'data-reveal-line': true, text: t('phrases.roleReveal') }) : null,
           index % 2 ? h('div', { class: 'phr-bubble-tools' }, this.listen(en), Pron.button(en, 'audio-button')) : null))) : null,
       ...topic.groups.map(group => h('section', { class: 'phr-group' },
-        group.h ? h('h2', {}, h('span', { lang: 'en', text: group.h[0] }), h('small', { lang: 'tr', text: group.h[1] })) : h('h2', { text: t('phrases.main') }),
+        group.h ? h('h2', {}, h(group.href ? 'a' : 'span', { href: group.href, lang: 'en', text: group.h[0] }), h('small', { lang: 'tr', text: group.h[1] })) : h('h2', { text: t('phrases.main') }),
         h('ul', { class: 'phr-list' }, group.items.map(item => this.row(item))))),
       topic.intro.length ? h('details', { class: 'phr-more' }, h('summary', { text: t('phrases.about') }),
         topic.intro.map(([en, tr]) => h('div', { class: 'phr-about' }, h('p', { lang: 'en', text: en }), h('p', { class: 'phr-bubble-tr', lang: 'tr', text: tr })))) : null,
@@ -3985,7 +4023,6 @@ const Phrases = {
   renderStudy() {
     const study = this.study;
     const item = study.queue[0];
-    const app = $('#phrases-app');
     if (!item) {
       this.fill(h('div', { class: 'gram-card gram-done' },
         h('p', { class: 'review-big', text: study.topic.emoji }),
@@ -4027,6 +4064,11 @@ const Phrases = {
       return;
     }
     const bubble = event.target.closest('.phr-dialog.is-role .phr-bubble.is-right');
+    if (bubble && event.target.closest('[data-reveal-line]')) {
+      bubble.classList.add('is-shown');
+      bubble.querySelector('.phr-bubble-en').focus({ preventScroll: true });
+      return;
+    }
     if (bubble && !event.target.closest('button')) { bubble.classList.add('is-shown'); return; }
     const check = event.target.closest('[data-learn]');
     if (check) {
