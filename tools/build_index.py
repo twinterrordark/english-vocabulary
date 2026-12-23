@@ -562,8 +562,22 @@ def main() -> None:
     grammar = {"topics": topics}
     print(f"speaking room   {len(speak_topics)} topics, {sum(len(t['questions']) for t in speak_topics)} questions")
 
+    in_tune = json.loads((HERE / "in_tune.json").read_text(encoding="utf-8"))
+    if len(in_tune["pages"]) != 158:
+        sys.exit("In Tune 1: expected all 158 scans")
+    for number, lines in enumerate(in_tune["pages"], 1):
+        scan = ROOT / "books" / "in-tune-1" / f"{number:03}.jpg"
+        if not scan.is_file() or not scan.stat().st_size:
+            sys.exit(f"In Tune 1: missing scan {number}")
+        if not isinstance(lines, list) or (not lines and number != 81) or not all(isinstance(s, str) and s.strip() for s in lines):
+            sys.exit(f"In Tune 1: invalid transcript on page {number}")
+    starts = [item["page"] for item in in_tune["contents"]]
+    lessons = [item["lesson"] for item in in_tune["contents"] if "lesson" in item]
+    if starts != sorted(set(starts)) or starts[0] != 1 or starts[-1] > 158 or lessons != list(range(1, 21)):
+        sys.exit("In Tune 1: invalid section order")
+
     interactive_js, interactive_css = {}, []
-    for name in ("grammar_try", "visual_scenes", "novel_quick_review", "novel_notes"):
+    for name in ("grammar_try", "visual_scenes", "novel_quick_review", "novel_notes", "in_tune"):
         js = (HERE / f"{name}.js").read_text(encoding="utf-8")
         css = (HERE / f"{name}.css").read_text(encoding="utf-8")
         if "</script" in js.lower() or "</style" in css.lower():
@@ -580,6 +594,7 @@ def main() -> None:
               .replace("<!--@SENTENCE_DATA@-->", json_for_script(sentences))
               .replace("<!--@WORD_CARDS@-->", "\n".join(cards))
               .replace("<!--@PHRASE_DATA@-->", json_for_script(phrase_data))
+              .replace("<!--@IN_TUNE_DATA@-->", json_for_script(in_tune))
               .replace("<!--@NOVEL_DICT@-->", json_for_script(novel_dict))
               .replace("<!--@NOVEL_SHELF@-->", novel_shelf())
               .replace("<!--@SPEAK_TOPICS@-->", json_for_script(speak_topics))
@@ -589,6 +604,7 @@ def main() -> None:
               .replace("/*@VISUAL_SCENES_JS@*/", interactive_js["visual_scenes"])
               .replace("/*@NOVEL_QUICK_REVIEW_JS@*/", interactive_js["novel_quick_review"])
               .replace("/*@NOVEL_NOTES_JS@*/", interactive_js["novel_notes"])
+              .replace("/*@IN_TUNE_JS@*/", interactive_js["in_tune"])
               .replace("/*@FONT_FACES@*/", font_faces())
               .replace("@APP_VERSION@", APP_VERSION)
               .replace("<!--@PDFJS_LIB@-->", pdfjs_lib)

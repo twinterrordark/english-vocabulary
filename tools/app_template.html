@@ -2403,12 +2403,17 @@ select#today-goal, .tutor-scenario select { min-height: var(--tap); }
 
   <!-- Reading and listening -->
   <section class="view" data-view="reading" aria-labelledby="reading-title">
-    <div class="view-head">
+    <div id="reading-home">
       <h1 id="reading-title" tabindex="-1" data-i18n="reading.title">Reading and listening</h1>
-      <p class="lead" data-i18n="reading.lead">Short texts written for this app. Highlighted words are in your vocabulary list. Level labels are the author's estimate, not a professional assessment.</p>
-      <p class="hint" id="speech-note"></p>
+      <div id="in-tune-link"></div>
+      <div class="view-head">
+        <h2 data-i18n="reading.short">Short texts</h2>
+        <p class="lead" data-i18n="reading.lead">Short texts written for this app. Highlighted words are in your vocabulary list. Level labels are the author's estimate, not a professional assessment.</p>
+        <p class="hint" id="speech-note"></p>
+      </div>
+      <div id="reading-list"></div>
     </div>
-    <div id="reading-list"></div>
+    <div id="in-tune-reader" hidden></div>
   </section>
 
   <!-- Settings and data -->
@@ -2502,6 +2507,7 @@ select#today-goal, .tutor-scenario select { min-height: var(--tap); }
 <script type="application/json" id="sentence-data"><!--@SENTENCE_DATA@--></script>
 <!-- English -> Turkish dictionary for the novel reader (source: tools/novel/*.json). -->
 <script type="application/json" id="phrase-data"><!--@PHRASE_DATA@--></script>
+<script type="application/json" id="in-tune-data"><!--@IN_TUNE_DATA@--></script>
 <script type="application/json" id="work-data"><!--@WORK_DATA@--></script>
 <script type="application/json" id="work-pics"><!--@WORK_PICS@--></script>
 <script type="application/json" id="work-moved"><!--@WORK_MOVED@--></script>
@@ -2795,6 +2801,7 @@ const STRINGS = {
     'phrases.allTopics': 'All topics', 'phrases.total': '{t} topics · {n} phrases · {d} learned', 'phrases.found': '{n} phrases found', 'phrases.cat.people': 'People and small talk', 'phrases.cat.time': 'Time and numbers', 'phrases.cat.life': 'Everyday life', 'phrases.cat.out': 'Out and about', 'phrases.cat.mind': 'Ideas and feelings', 'phrases.cat.work': 'Work and paperwork', 'phrases.cat.street': 'Daily speaking and street talk', 'phrases.today': 'Phrase of the day', 'phrases.role': 'Role play', 'phrases.roleHint': 'You are the green side. Say the line in English, then tap to check.', 'phrases.progress': '{d} / {n} learned', 'phrases.study': 'Study with cards', 'phrases.studyAgain': 'Study again', 'phrases.dialog': 'Short dialogue', 'phrases.main': 'Phrases', 'phrases.about': 'About this topic', 'phrases.links': 'Videos and links ({n})', 'phrases.video': '▶ Video', 'phrases.source': '↗ Link', 'phrases.answers': 'Sample answers ({n})', 'phrases.answersTitle': 'Sample answers', 'phrases.learn': 'Mark as learned', 'phrases.studyDone': '{n} phrases done', 'phrases.backTopic': 'Back to the topic', 'phrases.tapHint': 'Say it in English, then tap',
     'mode.phrases': '40 everyday topics and 719 practical conversation patterns.',
     'nav.home': 'Home', 'nav.words': 'Words', 'nav.quiz': 'Quiz', 'nav.reading': 'Reading', 'nav.settings': 'Settings',
+    'reading.short': 'Short texts',
     'theme.toDark': 'Switch to dark theme', 'theme.toLight': 'Switch to light theme', 'common.dismiss': 'Dismiss message', 'common.cancel': 'Cancel', 'common.tryAgain': 'Try again',
     'home.title': 'Your study space', 'home.lead': 'Learn vocabulary with example sentences for every word type, test yourself and read short texts — all offline in one page.',
     'home.next': 'Next step', 'home.path': 'Study path', 'home.progress': 'Your progress', 'home.modes': 'Study modes',
@@ -3059,6 +3066,7 @@ const STRINGS = {
     'continue.learn': 'Kelime listesini aç, cümleleri oku ve bildiğin kelimelerin kartlarına dokun.',
     skip: 'İçeriğe geç', 'brand.sub': 'A2–C1 kelime ve alıştırma', 'nav.label': 'Ana menü',
     'nav.home': 'Ana sayfa', 'nav.words': 'Kelimeler', 'nav.quiz': 'Test', 'nav.reading': 'Okuma', 'nav.settings': 'Ayarlar',
+    'reading.short': 'Kısa metinler',
     'theme.toDark': 'Koyu temaya geç', 'theme.toLight': 'Açık temaya geç', 'common.dismiss': 'Mesajı kapat', 'common.cancel': 'Vazgeç', 'common.tryAgain': 'Tekrar dene',
     'home.title': 'Çalışma alanın', 'home.lead': 'Her kelime türü için örnek cümlelerle kelime öğren, kendini test et ve kısa metinler oku — hepsi tek sayfada, çevrim dışı.',
     'home.next': 'Sıradaki adım', 'home.path': 'Çalışma yolu', 'home.progress': 'İlerlemen', 'home.modes': 'Çalışma bölümleri',
@@ -3702,10 +3710,11 @@ const Router = {
     if (changed) { Speech.stop(); Tutor.pause(); Games.stop(); Pron.close(); Speak.away(); }
     Novel.focusMode();
     Tutor.focusMode();
+    document.body.classList.toggle('in-tune-focus', name === 'reading' && InTune.active());
     const module = MODULES[name];
     if (module && module.onShow) module.onShow();
     Nav.update(name);
-    if (moveFocus && (changed || name === 'phrases')) {
+    if (moveFocus && (changed || name === 'phrases' || name === 'reading')) {
       window.scrollTo(0, 0);
       const heading = $$('.view[data-view="' + name + '"] h1').find(node => node.getClientRects().length);
       if (heading) heading.focus({ preventScroll: true });
@@ -5834,11 +5843,23 @@ function createChoiceQuestion({ q, options, answer, explain }) {
   return wrap;
 }
 
+/*@IN_TUNE_JS@*/
+
 /* ---------- 7p. Reading and listening ---------- */
 const Reading = {
   rendered: null,
   vocabMap: null,
-  onShow() { if (this.rendered !== lang) this.render(); },
+  onShow() {
+    const book = InTune.active();
+    const reader = $('#in-tune-reader');
+    if (reader.hidden === book) Speech.stop();
+    reader.hidden = !book;
+    $('#reading-home').hidden = book;
+    reader.parentElement.setAttribute('aria-labelledby', book ? 'in-tune-title' : 'reading-title');
+    if (book) return InTune.open();
+    InTune.renderLink();
+    if (this.rendered !== lang) this.render();
+  },
   lookup(token) {
     if (!this.vocabMap) {
       this.vocabMap = new Map();
